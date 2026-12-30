@@ -27,7 +27,7 @@
   url: https://www.virgo-gw.eu
 - id: jwst
   name: JWST
-  url: https://www.esa.int/Science_Exploration/Space_Science/Webb
+  url: https://science.nasa.gov/mission/webb/
 - id: ztf
   name: ZTF
   url: https://www.ztf.caltech.edu
