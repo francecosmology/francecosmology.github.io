@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import io
 import json
 import os
 import re
@@ -34,17 +35,24 @@ from pathlib import Path
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
-from fc_data import DATA, FIELDS, ID_RE, INDICO_RE, check_record, get_path, load, load_people, vocab, yaml
+from fc_data import DATA, FIELDS, ID_RE, INDICO_RE, check_record, get_path, load, load_people, restyle, vocab, yaml
 
 LIST_FILES = {"project": "projects", "institute": "institutes", "event": "events", "funding": "funding"}
 ORDER = ["project", "institute", "person", "event", "funding"]   # projects and labs first, so others can reference them
 MAX_CHANGES = 20
 REPORT = Path("submission-report.md")
-TODAY = dt.date.today().isoformat()
+TODAY = dt.date.today()          # a date, so YAML writes 2027-01-15 (unquoted), like the hand-written files
 
 
 class SubmissionError(Exception):
     pass
+
+
+def write_yaml(path: Path, data, original: str = "") -> None:
+    """Dump with ruamel, then restore the file's hand-written style (see fc_data.restyle)."""
+    buf = io.StringIO()
+    yaml.dump(data, buf)
+    path.write_text(restyle(buf.getvalue(), original), encoding="utf-8")
 
 
 warnings: list[str] = []       # shown in the PR description for reviewers
@@ -187,6 +195,7 @@ def apply(changes) -> list[str]:
     people_dir = DATA / "people"
     existing_people = set(load_people())
     summary = []
+    touched = set()                 # only rewrite the list files that actually change
     warnings.clear()
 
     for c in changes:
@@ -216,8 +225,9 @@ def apply(changes) -> list[str]:
                 rec.pop("consent", None); rec.pop("submitted_by", None)
                 rec["consent_date"] = TODAY
                 rec["updated"] = TODAY
-                with open(path, "w", encoding="utf-8") as fh:
-                    yaml.dump(rec, fh)
+                # New files follow the style of the existing people files
+                sample = next(iter(sorted(people_dir.glob("*.yml"))), None)
+                write_yaml(path, rec, sample.read_text(encoding="utf-8") if sample else "")
                 existing_people.add(id_)
             else:
                 if id_ not in existing_people:
@@ -226,19 +236,19 @@ def apply(changes) -> list[str]:
                     path.unlink()
                     existing_people.discard(id_)
                 else:
-                    with open(path, encoding="utf-8") as fh:
-                        rec = yaml.load(fh)
+                    original = path.read_text(encoding="utf-8")
+                    rec = yaml.load(original)
                     update_map(kind, rec, flat)
                     rec.pop("consent", None); rec.pop("submitted_by", None)
                     rec.pop("sample", None)
                     rec["consent_date"] = TODAY          # consent renewed with every update
                     rec["updated"] = TODAY
-                    with open(path, "w", encoding="utf-8") as fh:
-                        yaml.dump(rec, fh)
+                    write_yaml(path, rec, original)
             summary.append(f"- **{action}** person `{id_}` → `_data/people/{id_}.yml`")
             continue
 
         lst = lists[kind]
+        touched.add(kind)
         idx = next((i for i, x in enumerate(lst) if x.get("id") == id_), None)
         if action == "add":
             if idx is not None:
@@ -256,13 +266,9 @@ def apply(changes) -> list[str]:
             update_map(kind, lst[idx], flat)
         summary.append(f"- **{action}** {kind} `{id_}` → `_data/{LIST_FILES[kind]}.yml`")
 
-    for kind, name in LIST_FILES.items():
-        path = DATA / f"{name}.yml"
-        with open(path, "w", encoding="utf-8") as fh:
-            yaml.dump(lists[kind], fh)
-        # Keep one blank line between entries, as in the hand-written files
-        text = re.sub(r"\n+(?=- id: )", "\n\n", path.read_text(encoding="utf-8"))
-        path.write_text(text, encoding="utf-8")
+    for kind in touched:
+        path = DATA / f"{LIST_FILES[kind]}.yml"
+        write_yaml(path, lists[kind], path.read_text(encoding="utf-8"))
     return summary
 
 

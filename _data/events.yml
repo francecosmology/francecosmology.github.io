@@ -45,6 +45,7 @@
   description:
     en: "Weekly discussion of recent arXiv papers. Bring a paper! Papers are chosen the week before in #jc-cea."
     fr: "Discussion hebdomadaire d'articles récents d'arXiv. Venez avec un article ! Les articles sont choisis la semaine précédente dans #jc-cea."
+
 - id: idf-cosmo-day-2027
   sample: true
   type: workshop

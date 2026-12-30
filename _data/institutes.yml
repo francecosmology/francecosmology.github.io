@@ -30,8 +30,8 @@
   lon: 2.1483
   url: https://irfu.cea.fr/dap/
   teams:
-    - { name: LCEG, url: "https://irfu.cea.fr/en/dap/cosmology-and-galaxy-evolution" }
-    - { name: CosmoStat, url: "https://www.cosmostat.org/" }
+  - { name: LCEG, url: https://irfu.cea.fr/en/dap/cosmology-and-galaxy-evolution }
+  - { name: CosmoStat, url: https://www.cosmostat.org/ }
   topics: [weak-lensing, clusters, galaxy-evolution, statistics-ml, instrumentation, simulations]
   projects: [euclid, jwst]
   verified: false

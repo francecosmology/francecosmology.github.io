@@ -3,7 +3,7 @@
 name: Submission to pull request
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]   # labeled: adding the label to an existing issue starts the bot
 permissions:
   contents: write
   pull-requests: write
@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   submission:
-    if: contains(github.event.issue.labels.*.name, 'submission')
+    # Run for submission issues; on "labeled", only when the label added is `submission` itself
+    if: contains(github.event.issue.labels.*.name, 'submission') && (github.event.action != 'labeled' || github.event.label.name == 'submission')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,16 +38,24 @@ jobs:
           commit-message: ${{ steps.apply.outputs.title }}
           labels: submission
           add-paths: _data/**
+      # Always comment, also when an earlier step failed, so the submitter knows what happened
       - name: Comment on the issue
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           OK: ${{ steps.apply.outputs.ok }}
           PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          BRANCH: ${{ steps.apply.outputs.branch }}
           ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ "$OK" = "true" ]; then
+          if [ "$OK" = "true" ] && [ -n "$PR_URL" ]; then
             printf 'Thanks! A pull request has been opened for review: %s\n' "$PR_URL" > comment.md
-          else
+          elif [ "$OK" = "true" ]; then
+            printf 'Your changes are valid and were saved on the branch `%s`, but the pull request could not be opened automatically. A maintainer will look at it.\n\n_Maintainers: see the [workflow run](%s). If it says "GitHub Actions is not permitted to create or approve pull requests", enable Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests", then edit this issue to run the bot again._\n' "$BRANCH" "$RUN_URL" > comment.md
+          elif [ -f submission-report.md ]; then
             cp submission-report.md comment.md
+          else
+            printf 'The bot could not process this request. A maintainer will look at it ([workflow run](%s)).\n' "$RUN_URL" > comment.md
           fi
           gh issue comment "$ISSUE" --body-file comment.md

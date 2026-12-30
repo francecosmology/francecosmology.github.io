@@ -8,6 +8,7 @@ Keep FIELDS in sync with the forms in assets/js/propose.js.
 """
 from __future__ import annotations
 
+import datetime
 import re
 from pathlib import Path
 
@@ -20,6 +21,21 @@ yaml = YAML()                      # round-trip: keeps comments and order
 yaml.preserve_quotes = True
 yaml.indent(mapping=2, sequence=2, offset=0)
 yaml.width = 4096
+_ignore_aliases = yaml.representer.ignore_aliases
+# The same date used twice (consent_date, updated) must not become a &id001 / *id001 anchor
+yaml.representer.ignore_aliases = lambda data: isinstance(data, datetime.date) or _ignore_aliases(data)
+
+
+def restyle(text: str, original: str) -> str:
+    """Make ruamel's output follow the hand-written style of the original file,
+    so a submission only shows the lines it really changes:
+    - flow mappings written as `{ a: 1, b: 2 }` (spaces inside the braces)
+    - one blank line between top-level `- id:` entries, if the file uses them."""
+    if "{ " in original:
+        text = re.sub(r"(?<=[:\-] )\{(?! )([^{}\n]*?)(?<! )\}(?=\s*(?:#.*)?$)", r"{ \1 }", text, flags=re.M)
+    if re.search(r"\n\n- id: ", original):
+        text = re.sub(r"\n+(?=- id: )", "\n\n", text)
+    return text
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
 URL_RE = re.compile(r"^https?://[^\s<>\"']+$")
