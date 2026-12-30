@@ -1,0 +1,85 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign dir = site.pages | where: "ref", "directory" | where: "lang", page.lang | first %}
+{% assign regions = site.data.institutes | map: "region" | uniq | sort %}
+<div class="map-wrap" id="map">
+  <div id="institute-map" class="map" role="region" aria-label="{{ t.map_label }}"></div>
+</div>
+
+<div class="filters" data-filter-target="#institute-list">
+  <label class="field grow">
+    <span>{{ t.search }}</span>
+    <input type="search" data-filter="text" placeholder="IAP, Marseille, Euclid…">
+  </label>
+  <label class="field">
+    <span>{{ t.region }}</span>
+    <select data-filter="region">
+      <option value="">{{ t.all }}</option>
+      {% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.topics }}</span>
+    <select data-filter="topic">
+      <option value="">{{ t.all }}</option>
+      {% for tp in site.data.topics %}<option value="{{ tp.id }}">{{ tp[page.lang] }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.projects }}</span>
+    <select data-filter="project">
+      <option value="">{{ t.all }}</option>
+      {% assign sorted_proj = site.data.projects | sort: "name" %}
+      {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="filter-count" aria-live="polite"></p>
+</div>
+
+<div id="institute-list" class="card-grid">
+{% for inst in site.data.institutes %}
+  {% assign count = 0 %}
+  {% for p in site.data.people %}{% if p[1].institute == inst.id %}{% assign _pp = p[1] %}{% include person-active.html person=_pp %}{% if person_active %}{% assign count = count | plus: 1 %}{% endif %}{% endif %}{% endfor %}
+  {% capture txt %}{{ inst.name }} {{ inst.short }} {{ inst.city }} {% for tm in inst.teams %}{{ tm.name }} {% endfor %}{% for oid in inst.parents %}{% assign o = site.data.organisations | where: "id", oid | first %}{{ o.name }} {% endfor %}{% for pid in inst.projects %}{% assign pr = site.data.projects | where: "id", pid | first %}{{ pr.name }} {% endfor %}{% endcapture %}
+  <article class="card institute-card" id="{{ inst.id }}"
+           data-region="{{ inst.region }}"
+           data-topic="{{ inst.topics | join: ' ' }}"
+           data-project="{{ inst.projects | join: ' ' }}"
+           data-lat="{{ inst.lat }}" data-lon="{{ inst.lon }}" data-short="{{ inst.short }}"
+           data-text="{{ txt | strip | downcase | escape }}">
+    <header>
+      <p class="card-kicker">{{ inst.city }} · {{ inst.region }}</p>
+      <h3><abbr title="{{ inst.name }}">{{ inst.short }}</abbr></h3>
+      <p class="card-sub">{{ inst.name }}</p>
+    </header>
+    <p>{{ inst.description[page.lang] | default: inst.description.en }}</p>
+    <p class="meta parents">
+      {% for oid in inst.parents %}{% assign o = site.data.organisations | where: "id", oid | first %}{% if o.url %}<a href="{{ o.url }}" rel="noopener">{{ o.name }}</a>{% else %}{{ o.name | default: oid }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}
+    </p>
+    {% if inst.teams.size > 0 %}
+    <p class="meta teams"><span class="muted">{{ t.teams }}:</span>
+      {% for tm in inst.teams %}{% if tm.url %}<a href="{{ tm.url }}" rel="noopener">{{ tm.name }}</a>{% else %}{{ tm.name }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}
+    </p>
+    {% endif %}
+    {% if inst.doctoral_schools.size > 0 %}
+    <p class="meta"><span class="muted">{{ t.doctoral_schools }}:</span>
+      {% for eid in inst.doctoral_schools %}{% assign ed = site.data.doctoral_schools | where: "id", eid | first %}<a href="{{ ed.url }}" rel="noopener" title="{{ ed.name }}">ED {{ ed.number }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+    </p>
+    {% endif %}
+    <ul class="chips">
+      {% for tid in inst.topics %}{% assign tp = site.data.topics | where: "id", tid | first %}<li class="chip">{{ tp[page.lang] }}</li>{% endfor %}
+    </ul>
+    {% if inst.projects.size > 0 %}
+    <ul class="chips chips-project">
+      {% for pid in inst.projects %}{% assign pr = site.data.projects | where: "id", pid | first %}<li>{% if pr.url %}<a class="chip chip-link" href="{{ pr.url }}" rel="noopener">{{ pr.name }} ↗</a>{% else %}<span class="chip">{{ pr.name }}</span>{% endif %}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <footer class="card-actions">
+      <a href="{{ inst.url }}" rel="noopener">{{ t.website }} ↗</a>
+      {% if count > 0 %}<a href="{{ dir.url | relative_url }}?institute={{ inst.id }}">{{ t.view_people }} ({{ count }})</a>{% endif %}
+      <button type="button" class="btn-link" data-show-on-map="{{ inst.id }}">📍 {{ t.show_on_map }}</button>
+      {% unless inst.verified %}<span class="badge badge-warn" title="{{ t.unverified }}">{{ t.unverified }}</span>{% endunless %}
+    </footer>
+  </article>
+{% endfor %}
+</div>
+<p class="no-results" hidden>{{ t.no_results }}</p>

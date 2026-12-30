@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /events.ics
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//France Cosmology//Events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:France Cosmology
+X-WR-TIMEZONE:Europe/Paris
+{% for e in site.data.events %}BEGIN:VEVENT
+UID:{{ e.id }}@francecosmology.github.io
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%S" }}
+DTSTART;TZID=Europe/Paris:{{ e.start | date: "%Y%m%dT%H%M%S" }}
+DTEND;TZID=Europe/Paris:{{ e.end | default: e.start | date: "%Y%m%dT%H%M%S" }}
+{% if e.repeat %}{% assign byday = e.start | date: "%a" | slice: 0, 2 | upcase %}{% assign nth = e.start | date: "%-d" | minus: 1 | divided_by: 7 | plus: 1 %}RRULE:{% case e.repeat.every %}{% when "month" %}FREQ=MONTHLY;BYDAY={{ nth }}{{ byday }}{% when "2weeks" %}FREQ=WEEKLY;INTERVAL=2;BYDAY={{ byday }}{% else %}FREQ=WEEKLY;BYDAY={{ byday }}{% endcase %}{% if e.repeat.until %};UNTIL={{ e.repeat.until | date: "%Y%m%d" }}T235959Z{% endif %}
+{% for x in e.repeat.skip %}EXDATE;TZID=Europe/Paris:{{ x | date: "%Y%m%d" }}T{{ e.start | date: "%H%M%S" }}
+{% endfor %}{% endif %}SUMMARY:{{ e.title.en | replace: ",", "\," }}
+LOCATION:{{ e.location | replace: ",", "\," }}
+DESCRIPTION:{{ e.description.en | replace: ",", "\," | strip_newlines }}
+{% if e.url %}URL:{{ e.url }}
+{% endif %}END:VEVENT
+{% endfor %}END:VCALENDAR

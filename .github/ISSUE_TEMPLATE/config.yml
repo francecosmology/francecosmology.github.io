@@ -1,0 +1,9 @@
+blank_issues_enabled: true
+# Templates: submission.yml (filled by the website), idea.yml (new content ideas)
+contact_links:
+  - name: Propose a change on the website / Proposer une modification
+    url: https://francecosmology.github.io/en/propose/
+    about: Add or update people, institutes, events and funding with guided forms.
+  - name: France Cosmology Slack
+    url: https://francecosmology.slack.com
+    about: Questions and discussion / Questions et discussions

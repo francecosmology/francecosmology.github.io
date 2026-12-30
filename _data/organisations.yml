@@ -1,0 +1,25 @@
+# Research organisations, universities and agencies.
+# Referenced by id from institutes.yml (parents), people/*.yml (university)
+# and doctoral_schools.yml (universities).
+# type: organisation | university | agency
+- { id: cnrs, name: CNRS, type: organisation, url: "https://www.cnrs.fr" }
+- { id: cea, name: CEA, type: organisation, url: "https://www.cea.fr" }
+- { id: irfu, name: IRFU (CEA), type: organisation, url: "https://irfu.cea.fr" }
+- { id: cnes, name: CNES, type: agency, url: "https://cnes.fr" }
+- { id: u-paris-saclay, name: Université Paris-Saclay, type: university, url: "https://www.universite-paris-saclay.fr" }
+- { id: u-paris-cite, name: Université Paris Cité, type: university, url: "https://u-paris.fr" }
+- { id: sorbonne, name: Sorbonne Université, type: university, url: "https://www.sorbonne-universite.fr" }
+- { id: psl, name: Université PSL, type: university, url: "https://psl.eu" }
+- { id: polytechnique, name: École polytechnique, type: university, url: "https://www.polytechnique.edu" }
+- { id: amu, name: Aix-Marseille Université, type: university, url: "https://www.univ-amu.fr" }
+- { id: u-toulon, name: Université de Toulon, type: university, url: "https://www.univ-tln.fr" }
+- { id: oca, name: Observatoire de la Côte d'Azur, type: organisation, url: "https://www.oca.eu" }
+- { id: unica, name: Université Côte d'Azur, type: university, url: "https://univ-cotedazur.fr" }
+- { id: lyon1, name: Université Claude Bernard Lyon 1, type: university, url: "https://www.univ-lyon1.fr" }
+- { id: ens-lyon, name: ENS de Lyon, type: university, url: "https://www.ens-lyon.fr" }
+- { id: uga, name: Université Grenoble Alpes, type: university, url: "https://www.univ-grenoble-alpes.fr" }
+- { id: grenoble-inp, name: Grenoble INP, type: university, url: "https://www.grenoble-inp.fr" }
+- { id: usmb, name: Université Savoie Mont Blanc, type: university, url: "https://www.univ-smb.fr" }
+- { id: u-toulouse, name: Université de Toulouse, type: university, url: "https://www.univ-toulouse.fr" }
+- { id: u-montpellier, name: Université de Montpellier, type: university, url: "https://www.umontpellier.fr" }
+- { id: unistra, name: Université de Strasbourg, type: university, url: "https://www.unistra.fr" }

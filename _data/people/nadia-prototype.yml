@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Nadia
+last_name: Prototype
+position: astronome
+institute: lam
+university: amu
+doctoral_schools: [ed352]
+hdr: true
+hdr_year: 2012
+topics: [galaxy-evolution, clusters]
+projects: [pfs, euclid]
+jury_available: true
+defence_languages: [fr, en]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

@@ -1,0 +1,50 @@
+# Controlled vocabulary for research topics.
+# Use these ids in institutes.yml and people/*.yml so filters stay consistent.
+- id: cmb
+  en: Cosmic microwave background
+  fr: Fond diffus cosmologique
+- id: lss
+  en: Large-scale structure
+  fr: Grandes structures
+- id: weak-lensing
+  en: Weak gravitational lensing
+  fr: Lentillage gravitationnel faible
+- id: clusters
+  en: Galaxy clusters
+  fr: Amas de galaxies
+- id: galaxy-evolution
+  en: Galaxy formation & evolution
+  fr: Formation et évolution des galaxies
+- id: dark-matter
+  en: Dark matter
+  fr: Matière noire
+- id: dark-energy
+  en: Dark energy & modified gravity
+  fr: Énergie noire et gravité modifiée
+- id: early-universe
+  en: Early universe & inflation
+  fr: Univers primordial et inflation
+- id: supernovae
+  en: Supernova cosmology
+  fr: Cosmologie avec les supernovae
+- id: reionisation
+  en: Reionisation & 21 cm
+  fr: Réionisation et raie à 21 cm
+- id: gravitational-waves
+  en: Gravitational waves
+  fr: Ondes gravitationnelles
+- id: astroparticle
+  en: Astroparticle & high-energy physics
+  fr: Astroparticules et hautes énergies
+- id: simulations
+  en: Numerical simulations
+  fr: Simulations numériques
+- id: statistics-ml
+  en: Statistics & machine learning
+  fr: Statistiques et apprentissage automatique
+- id: instrumentation
+  en: Instrumentation
+  fr: Instrumentation
+- id: theory
+  en: Theoretical cosmology
+  fr: Cosmologie théorique

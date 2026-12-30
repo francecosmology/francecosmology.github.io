@@ -1,0 +1,46 @@
+title: France Cosmology
+description: >-
+  A community hub for cosmologists in France: institutes, people, funding,
+  events and practical resources.
+url: "https://francecosmology.github.io"
+baseurl: ""
+
+# Community links (placeholders until the network goes public)
+slack_url: "https://francecosmology.slack.com"
+github_org: "https://github.com/francecosmology"
+github_repo: "https://github.com/francecosmology/francecosmology.github.io"
+
+languages: [en, fr]
+default_lang: en
+
+# Temporary positions (PhD, postdoc, CDD, ATER) are hidden from the site this many
+# days after their contract end date, until the person updates their entry.
+contract_grace_days: 30
+
+# Set to false once the fictional sample entries have been replaced
+show_sample_banner: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - docs
+  - .github
+  - .bundle
+
+defaults:
+  - scope: { path: "en" }
+    values: { lang: en, layout: page }
+  - scope: { path: "fr" }
+    values: { lang: fr, layout: page }

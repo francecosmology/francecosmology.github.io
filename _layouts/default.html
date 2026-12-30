@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+{% assign lang = page.lang | default: site.default_lang %}
+{% assign t = site.data.i18n[lang] %}
+<html lang="{{ lang }}">
+<head>
+{% include head.html %}
+</head>
+<body class="page-{{ page.ref }}">
+<a class="skip-link" href="#main">{{ t.skip }}</a>
+{% include header.html %}
+{% if site.show_sample_banner %}
+<div class="sample-banner" role="note"><div class="container">{{ t.sample_banner }}</div></div>
+{% endif %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+<script>
+  window.FC = {
+    lang: {{ lang | jsonify }},
+    baseurl: {{ site.baseurl | jsonify }},
+    graceDays: {{ site.contract_grace_days | default: 30 }},
+    t: {{ t | jsonify }}{% if page.data %},
+    data: {% include site-data.json %}{% endif %}
+  };
+</script>
+<script src="{{ '/assets/js/common.js' | relative_url }}"></script>
+{% if page.map %}<script src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}"></script>{% endif %}
+{% for s in page.scripts %}<script src="{{ s | prepend: '/assets/js/' | append: '.js' | relative_url }}"></script>
+{% endfor %}
+</body>
+</html>

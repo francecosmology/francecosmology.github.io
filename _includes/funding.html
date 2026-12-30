@@ -1,0 +1,40 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign dir = site.pages | where: "ref", "directory" | where: "lang", page.lang | first %}
+<div class="chip-filter" role="group" aria-label="{{ t.stage }}" data-chip-filter="#funding-list" data-attr="stages">
+  <span class="chip-filter-label">{{ t.stage }}</span>
+  <button type="button" class="chip is-active" data-value="">{{ t.all }}</button>
+  {% assign stages = "phd,postdoc,early,established,mobility" | split: "," %}
+  {% for s in stages %}
+  {% assign key = "stage_" | append: s %}
+  <button type="button" class="chip" data-value="{{ s }}">{{ t[key] }}</button>
+  {% endfor %}
+</div>
+
+<div id="funding-list">
+{% assign scopes = "national,european,mobility" | split: "," %}
+{% for scope in scopes %}
+  {% assign items = site.data.funding | where: "scope", scope %}
+  {% assign skey = "scope_" | append: scope %}
+  <section class="funding-group">
+    <h2>{{ t[skey] }}</h2>
+    <div class="card-grid">
+    {% for f in items %}
+      <article class="card funding-card" id="{{ f.id }}" data-stages="{{ f.stages | join: ' ' }}">
+        <h3>{{ f.name }}</h3>
+        <ul class="chips">
+          {% for s in f.stages %}{% assign key = "stage_" | append: s %}<li class="chip chip-stage">{{ t[key] }}</li>{% endfor %}
+        </ul>
+        <p>{{ f.description[page.lang] | default: f.description.en }}</p>
+        <p class="meta"><strong>{{ t.timing }}.</strong> {{ f.timing[page.lang] | default: f.timing.en }}</p>
+        {% if f.holders %}
+        <p class="meta"><strong>{{ t.ask_holders }}:</strong>
+          {% for h in f.holders %}{% assign person = site.data.people[h] %}{% if person %}{% include person-active.html person=person %}{% endif %}{% if person and person_active %}<a href="{{ dir.url | relative_url }}?q={{ person.last_name | uri_escape }}">{{ person.first_name }} {{ person.last_name }}</a>{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}
+        </p>
+        {% endif %}
+        {% if f.url %}<footer class="card-actions"><a href="{{ f.url }}" rel="noopener">{{ t.official_site }} ↗</a></footer>{% endif %}
+      </article>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>

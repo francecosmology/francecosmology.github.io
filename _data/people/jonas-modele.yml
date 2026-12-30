@@ -1,0 +1,16 @@
+# FICTIONAL sample entry: a permanent researcher outside France (rank A)
+sample: true
+first_name: Jonas
+last_name: Modèle
+position: pr-abroad
+institute: external
+affiliation: Université de Genève, Département d'astronomie
+country: Switzerland
+affiliation_url: https://www.unige.ch/sciences/astro/
+hdr: false
+topics: [cmb, dark-energy, theory]
+projects: [euclid, litebird]
+jury_available: true
+defence_languages: [fr, en]
+consent_date: 2026-12-30
+updated: 2026-12-30

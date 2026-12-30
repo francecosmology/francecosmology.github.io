@@ -1,0 +1,17 @@
+{%- comment -%}
+  Sets `person_active` (true/false) for `include.person`.
+  Permanent positions are always shown; temporary ones until contract_end + grace.
+  Variables assigned in an include are visible to the caller.
+{%- endcomment -%}
+{%- assign _pos = site.data.positions | where: "id", include.person.position | first -%}
+{%- assign person_active = true -%}
+{%- unless _pos.permanent -%}
+  {%- if include.person.contract_end -%}
+    {%- assign _grace = site.contract_grace_days | default: 30 | times: 86400 -%}
+    {%- assign _end = include.person.contract_end | date: "%s" | plus: _grace -%}
+    {%- assign _now = site.time | date: "%s" | plus: 0 -%}
+    {%- if _end < _now -%}{%- assign person_active = false -%}{%- endif -%}
+  {%- else -%}
+    {%- assign person_active = false -%}
+  {%- endif -%}
+{%- endunless -%}

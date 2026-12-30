@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Thomas
+last_name: Specimen
+position: mcf
+institute: apc
+university: u-paris-cite
+doctoral_schools: [ed560]
+hdr: true
+hdr_year: 2021
+topics: [cmb, instrumentation]
+projects: [litebird, simons-observatory]
+jury_available: true
+defence_languages: [fr, en]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

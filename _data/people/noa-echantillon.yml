@@ -1,0 +1,17 @@
+# FICTIONAL sample entry: a postdoc outside France
+sample: true
+first_name: Noa
+last_name: Échantillon
+position: postdoc
+institute: external
+affiliation: University of Edinburgh, Institute for Astronomy
+country: United Kingdom
+affiliation_url: https://www.ed.ac.uk/astronomy
+contract_start: 2025-10-01
+contract_end: 2028-09-30
+topics: [weak-lensing, statistics-ml]
+projects: [euclid, rubin]
+jury_available: false
+defence_languages: [en]
+consent_date: 2026-12-30
+updated: 2026-12-30

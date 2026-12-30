@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Karim
+last_name: Esquisse
+position: pr
+institute: lpsc
+university: uga
+doctoral_schools: [ed47]
+hdr: true
+hdr_year: 2009
+topics: [clusters, cmb, instrumentation]
+projects: []
+jury_available: true
+defence_languages: [fr]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

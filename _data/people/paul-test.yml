@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Paul
+last_name: Test
+position: aa
+institute: irap
+university: u-toulouse
+doctoral_schools: [ed173]
+hdr: true
+hdr_year: 2023
+topics: [clusters, astroparticle]
+projects: [newathena]
+jury_available: true
+defence_languages: [fr, en]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

@@ -1,0 +1,82 @@
+# Position categories, named "Title (grade, employer)".
+# rank_a: counts as "professeur ou assimilé" (rank A) for PhD/HDR jury composition.
+# permanent: false → contract_start/contract_end are required, and the profile is
+#   hidden after contract_end (+ contract_grace_days in _config.yml).
+# Researchers outside France pick the institute "external" (see people/*.yml) and
+# one of the *-abroad positions, or postdoc/phd.
+# Doctoral schools differ on some equivalences (e.g. CEA researchers): check locally.
+- id: pr
+  en: Professor (PR, university)
+  fr: Professeur·e des universités (PR)
+  rank_a: true
+  permanent: true
+- id: dr-cnrs
+  en: Research director (DR, CNRS)
+  fr: Directeur·rice de recherche (DR, CNRS)
+  rank_a: true
+  permanent: true
+- id: dr-cea
+  en: Research director (DR, CEA)
+  fr: Directeur·rice de recherche (DR, CEA)
+  rank_a: true
+  permanent: true
+- id: astronome
+  en: Astronomer (AST, CNAP)
+  fr: Astronome (AST, CNAP)
+  rank_a: true
+  permanent: true
+- id: mcf
+  en: Associate professor (MCF, university)
+  fr: Maître·sse de conférences (MCF)
+  rank_a: false
+  permanent: true
+- id: cr-cnrs
+  en: Research scientist (CR, CNRS)
+  fr: Chargé·e de recherche (CR, CNRS)
+  rank_a: false
+  permanent: true
+- id: cea
+  en: Research scientist (CEA)
+  fr: Ingénieur·e-chercheur·e (CEA)
+  rank_a: false
+  permanent: true
+- id: aa
+  en: Associate astronomer (AA, CNAP)
+  fr: Astronome adjoint·e (AA, CNAP)
+  rank_a: false
+  permanent: true
+- id: engineer
+  en: Research engineer (IR)
+  fr: Ingénieur·e de recherche (IR)
+  rank_a: false
+  permanent: true
+- id: pr-abroad
+  en: Professor or equivalent (outside France)
+  fr: Professeur·e ou équivalent (hors de France)
+  rank_a: true
+  permanent: true
+- id: researcher-abroad
+  en: Permanent researcher (outside France)
+  fr: Chercheur·e permanent·e (hors de France)
+  rank_a: false
+  permanent: true
+- id: cdd
+  en: Fixed-term researcher or engineer (CDD)
+  fr: Chercheur·e ou ingénieur·e en CDD
+  rank_a: false
+  permanent: false
+- id: ater
+  en: Temporary lecturer (ATER)
+  fr: Attaché·e temporaire d'enseignement et de recherche (ATER)
+  rank_a: false
+  permanent: false
+- id: postdoc
+  en: Postdoc
+  fr: Postdoctorant·e
+  rank_a: false
+  permanent: false
+- id: phd
+  en: PhD student
+  fr: Doctorant·e
+  rank_a: false
+  permanent: false

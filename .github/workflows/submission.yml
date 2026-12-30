@@ -1,0 +1,52 @@
+# Turn a "submission" issue (prepared on the website's Propose page) into a pull request.
+# Repo settings needed: Actions → General → "Allow GitHub Actions to create and approve pull requests".
+name: Submission to pull request
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  submission:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruamel.yaml==0.18.*
+      # The issue body is read from the event file by the script: never interpolated into the shell.
+      - id: apply
+        run: python scripts/apply_submission.py
+      - name: Validate all data
+        if: steps.apply.outputs.ok == 'true'
+        run: python scripts/validate_data.py
+      - id: pr
+        if: steps.apply.outputs.ok == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ${{ steps.apply.outputs.branch }}
+          title: ${{ steps.apply.outputs.title }}
+          body-path: submission-report.md
+          commit-message: ${{ steps.apply.outputs.title }}
+          labels: submission
+          add-paths: _data/**
+      - name: Comment on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OK: ${{ steps.apply.outputs.ok }}
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ "$OK" = "true" ]; then
+            printf 'Thanks! A pull request has been opened for review: %s\n' "$PR_URL" > comment.md
+          else
+            cp submission-report.md comment.md
+          fi
+          gh issue comment "$ISSUE" --body-file comment.md

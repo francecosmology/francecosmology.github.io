@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Inès
+last_name: Brouillon
+position: dr-cnrs
+institute: lagrange
+university: unica
+doctoral_schools: [ed364]
+hdr: true
+hdr_year: 2008
+topics: [gravitational-waves, theory]
+projects: [lisa, lvk]
+jury_available: true
+defence_languages: [en]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

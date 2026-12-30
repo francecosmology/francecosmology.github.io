@@ -1,0 +1,22 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Sofia
+last_name: Ébauche
+position: postdoc
+institute: ias
+university: u-paris-saclay
+doctoral_schools: [ed127]
+hdr: false
+contract_start: 2025-01-01
+contract_end: 2027-12-31
+topics: [cmb, clusters]
+projects: [planck]
+jury_available: false
+defence_languages: [en]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

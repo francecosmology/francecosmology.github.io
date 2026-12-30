@@ -1,0 +1,10 @@
+# Order of the main navigation. Each entry is a page `ref`;
+# the label and URL come from the page in the current language.
+- institutes
+- directory
+- phd-jury
+- funding
+- events
+- resources
+- careers
+- about

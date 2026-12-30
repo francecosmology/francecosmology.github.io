@@ -1,0 +1,43 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign unis = site.data.organisations | where: "type", "university" | sort: "name" %}
+{% assign eds = site.data.doctoral_schools | sort: "number" %}
+<div class="jury-builder" id="jury-builder">
+  <div class="jury-panel">
+    <fieldset class="segmented" aria-label="{{ t.jury_type }}">
+      <label><input type="radio" name="jury_mode" value="phd" checked> {{ t.jury_phd }}</label>
+      <label><input type="radio" name="jury_mode" value="hdr"> {{ t.jury_hdr }}</label>
+    </fieldset>
+    <div class="jury-context">
+      <label class="field" data-mode-only="phd">
+        <span>{{ t.candidate_ed }}</span>
+        <select name="candidate_ed">
+          <option value="">{{ t.jury_choose }}</option>
+          {% for ed in eds %}<option value="{{ ed.id }}">ED {{ ed.number }} · {{ ed.name | truncate: 48 }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>{{ t.candidate_university }}</span>
+        <select name="candidate_university">
+          <option value="">{{ t.jury_choose }}</option>
+          {% for u in unis %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <ol class="jury-list" aria-live="polite"></ol>
+    <p class="jury-empty muted">{{ t.jury_empty }}</p>
+    <div class="jury-actions">
+      <button type="button" class="btn btn-small" data-copy>{{ t.copy_list }}</button>
+      <button type="button" class="btn-link" data-clear>{{ t.clear }}</button>
+    </div>
+  </div>
+  <aside class="jury-checks">
+    <ul class="checklist">
+      <li data-check="size"></li>
+      <li data-check="rank_a"></li>
+      <li data-check="external"></li>
+      <li data-check="rapporteurs"></li>
+      <li data-check="gender" class="manual">{{ t.check_gender }}</li>
+    </ul>
+    <p class="small muted">{{ t.check_note }}</p>
+  </aside>
+</div>

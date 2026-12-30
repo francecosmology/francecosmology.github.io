@@ -1,0 +1,93 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign regions = site.data.institutes | map: "region" | uniq | sort %}
+{% assign sorted_inst = site.data.institutes | sort: "short" %}
+{% assign sorted_proj = site.data.projects | sort: "name" %}
+<form class="filters filters-directory" id="directory-filters" role="search" onsubmit="return false">
+  <label class="field grow">
+    <span>{{ t.search }}</span>
+    <input type="search" name="text" placeholder="{{ t.search_placeholder }}">
+  </label>
+  <label class="field">
+    <span>{{ t.topics }}</span>
+    <select name="topic">
+      <option value="">{{ t.all }}</option>
+      {% for tp in site.data.topics %}<option value="{{ tp.id }}">{{ tp[page.lang] }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.projects }}</span>
+    <select name="project">
+      <option value="">{{ t.all }}</option>
+      {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.institute }}</span>
+    <select name="institute">
+      <option value="">{{ t.all }}</option>
+      {% for i in sorted_inst %}<option value="{{ i.id }}">{{ i.short }}</option>{% endfor %}
+      <option value="external">{{ t.outside_france_lab }}</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.university }}</span>
+    <select name="university">
+      <option value="">{{ t.all }}</option>
+      {% assign unis = site.data.organisations | where: "type", "university" | sort: "name" %}
+      {% for u in unis %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.doctoral_school }}</span>
+    <select name="doctoral_school">
+      <option value="">{{ t.all }}</option>
+      {% assign eds = site.data.doctoral_schools | sort: "number" %}
+      {% for ed in eds %}<option value="{{ ed.id }}">ED {{ ed.number }} · {{ ed.name | truncate: 38 }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.region }}</span>
+    <select name="region">
+      <option value="">{{ t.all }}</option>
+      {% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+      <option value="International">International</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.location }}</span>
+    <select name="location">
+      <option value="">{{ t.all }}</option>
+      <option value="fr">{{ t.in_france }}</option>
+      <option value="abroad">{{ t.abroad }}</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>{{ t.position }}</span>
+    <select name="status">
+      <option value="">{{ t.all }}</option>
+      <option value="permanent">{{ t.permanent }}</option>
+      <option value="non-permanent">{{ t.non_permanent }}</option>
+    </select>
+  </label>
+  <fieldset class="toggles">
+    <label><input type="checkbox" name="hdr"> {{ t.hdr }}</label>
+    <label><input type="checkbox" name="rank_a"> {{ t.rank_a }}</label>
+    <label><input type="checkbox" name="jury"> {{ t.jury_available }}</label>
+  </fieldset>
+  <div class="filter-footer">
+    <p class="filter-count" aria-live="polite"></p>
+    <button type="button" class="btn-link" data-reset>{{ t.reset }}</button>
+  </div>
+</form>
+
+<div id="jury-tray" class="jury-tray" hidden>
+  <span class="jury-tray-count"></span>
+  <a class="btn btn-small" href="#" data-jury-link></a>
+</div>
+
+<ul class="directory-legend" aria-label="{{ t.legend }}">
+  {% assign groups = "perm_fr,perm_abroad,temp_fr,temp_abroad" | split: "," %}{% for g in groups %}{% assign k = "legend_" | append: g %}<li class="legend-{{ g | replace: '_', '-' }}">{{ t[k] }}</li>{% endfor %}
+</ul>
+<div id="directory-list" class="card-grid card-grid-people"></div>
+<p class="no-results" hidden>{{ t.no_results }}</p>
+<noscript><p>{{ t.needs_js }}</p></noscript>

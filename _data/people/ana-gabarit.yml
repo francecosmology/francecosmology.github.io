@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Ana
+last_name: Gabarit
+position: cr-cnrs
+institute: lpnhe
+university: sorbonne
+doctoral_schools: []
+hdr: true
+hdr_year: 2024
+topics: [supernovae, statistics-ml]
+projects: [rubin]
+jury_available: true
+defence_languages: [en, fr]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

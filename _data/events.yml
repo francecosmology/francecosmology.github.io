@@ -1,0 +1,88 @@
+# Events. Dates in ISO format; times in Europe/Paris.
+# `slack_channel` links an event to the channel where it is discussed.
+# region, topics, projects are used by the filters (region defaults to the
+# institute's region when `institute` is set).
+# Recurring events (journal clubs, seminar series) are ONE entry with `repeat`:
+#   start/end = date and times of the FIRST session (gives weekday, time, duration)
+#   repeat:
+#     every: week | 2weeks | month   (month = same "nth weekday", e.g. 1st Thursday)
+#     until: 2027-07-01              (optional, last possible date)
+#     skip: [2026-12-24, 2026-12-31] (optional, cancelled sessions / holidays)
+# The site shows only the next session in the upcoming list, plus a
+# "Regular series" section; the calendar feed exports a repeating event.
+# Entries marked `sample: true` are FICTIONAL.
+
+- id: euclid-desi-synergies-2027
+  type: workshop
+  title: { en: Euclid–DESI data synergies, fr: Synergies entre les données Euclid et DESI }
+  start: 2027-01-21 09:30
+  end: 2027-01-22 13:00
+  location: Lumen, Gif-sur-Yvette
+  region: Île-de-France
+  topics: [lss, dark-energy]
+  projects: [euclid, desi]
+  slack_channel: events-idf
+  url: https://indico.in2p3.fr/event/40887/
+  description:
+    en: Workshop on combining Euclid and DESI cosmological results, in particular the DESI DR2 full-shape analyses, and other joint uses of the two datasets.
+    fr: Atelier sur la combinaison des résultats cosmologiques d'Euclid et de DESI, notamment les analyses « full-shape » de DESI DR2, et d'autres usages conjoints des deux jeux de données.
+
+- id: jc-cea
+  sample: true
+  type: journal-club
+  title: { en: CEA cosmology journal club, fr: Club de lecture cosmologie du CEA }
+  start: 2026-09-03 11:00
+  end: 2026-09-03 12:00
+  repeat:
+    every: week
+    until: 2027-07-01
+    skip: [2026-12-24, 2026-12-31]
+  location: CEA Paris-Saclay, Orme des Merisiers
+  institute: cea-dap
+  slack_channel: jc-cea
+  topics: [weak-lensing, statistics-ml]
+  projects: [euclid]
+  description:
+    en: "Weekly discussion of recent arXiv papers. Bring a paper! Papers are chosen the week before in #jc-cea."
+    fr: "Discussion hebdomadaire d'articles récents d'arXiv. Venez avec un article ! Les articles sont choisis la semaine précédente dans #jc-cea."
+- id: idf-cosmo-day-2027
+  sample: true
+  type: workshop
+  title: { en: Île-de-France cosmology day, fr: Journée cosmologie Île-de-France }
+  start: 2027-02-11 09:30
+  end: 2027-02-11 17:30
+  location: Paris
+  region: Île-de-France
+  slack_channel: events-idf
+  topics: [galaxy-evolution, lss]
+  description:
+    en: One-day meeting with short talks from PhD students and postdocs across the region.
+    fr: Journée de présentations courtes par des doctorant·es et postdocs de toute la région.
+
+- id: marseille-seminar
+  sample: true
+  type: seminar
+  title: { en: Joint cosmology seminar, fr: Séminaire commun de cosmologie }
+  start: 2026-10-01 14:00
+  end: 2026-10-01 15:00
+  repeat:
+    every: month
+  location: Marseille (Luminy)
+  institute: cppm
+  topics: [lss, dark-energy]
+  projects: [desi, euclid]
+  description:
+    en: Monthly seminar shared between Marseille labs, on the first Thursday of the month.
+    fr: Séminaire mensuel commun aux laboratoires marseillais, le premier jeudi du mois.
+
+- id: national-meeting-2027
+  sample: true
+  type: conference
+  title: { en: France Cosmology community meeting, fr: Rencontre de la communauté France Cosmology }
+  start: 2027-06-08 09:00
+  end: 2027-06-09 17:00
+  location: Lyon
+  region: Auvergne-Rhône-Alpes
+  description:
+    en: First in-person meeting of the network (hypothetical).
+    fr: Première rencontre en présentiel du réseau (hypothétique).

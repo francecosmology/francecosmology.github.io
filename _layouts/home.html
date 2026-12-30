@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{% assign t = site.data.i18n[page.lang] %}
+{% assign lang = page.lang %}
+<section class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="hero-orbits" aria-hidden="true">{% include logo-animated.svg %}</div>
+  <div class="container hero-inner">
+    <p class="kicker">{{ t.tagline }}</p>
+    <h1>{{ page.hero_title }}</h1>
+    <p class="lead">{{ page.hero_lead }}</p>
+    {% assign about = site.pages | where: "ref", "about" | where: "lang", lang | first %}
+    <p><a class="community-badge" href="{{ about.url | relative_url }}">{{ t.community_badge }}</a></p>
+    <div class="hero-actions">
+      <a class="btn btn-icon btn-slack btn-large" href="{{ site.slack_url }}">{% include icon-slack.svg %}<span>{{ t.join_slack }}</span></a>
+      <a class="btn btn-icon btn-github btn-large" href="{{ site.github_org }}">{% include icon-github.svg %}<span>GitHub</span></a>
+      {% include calendar-menu.html size="large" %}
+      {% assign dir = site.pages | where: "ref", "directory" | where: "lang", lang | first %}
+      <a class="btn btn-ghost btn-large" href="{{ dir.url | relative_url }}">{{ dir.title }} →</a>
+    </div>
+    <ul class="stats">
+      <li><strong>{{ site.data.institutes.size }}</strong> {{ page.stat_institutes }}</li>
+      {% assign active_count = 0 %}{% for p in site.data.people %}{% assign _pp = p[1] %}{% include person-active.html person=_pp %}{% if person_active %}{% assign active_count = active_count | plus: 1 %}{% endif %}{% endfor %}
+      <li><strong>{{ active_count }}</strong> {{ t.members }}</li>
+      <li><strong>{{ site.data.projects.size }}</strong> {{ page.stat_projects }}</li>
+    </ul>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section">
+    <h2 class="section-title">{{ page.sections_title }}</h2>
+    <div class="card-grid feature-grid">
+      {% for s in page.sections %}
+        {% assign target = site.pages | where: "ref", s.ref | where: "lang", lang | first %}
+        <a class="card feature-card" href="{{ target.url | relative_url }}">
+          <span class="feature-icon" aria-hidden="true">{{ s.icon }}</span>
+          <h3>{{ target.title }}</h3>
+          <p>{{ s.text }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section split">
+    <div>
+      {% assign ev = site.pages | where: "ref", "events" | where: "lang", lang | first %}
+      <h2 class="section-title">{{ t.upcoming }}</h2>
+      {% include events.html compact=true limit=3 upcoming_only=true %}
+      <p><a href="{{ ev.url | relative_url }}">{{ ev.title }} →</a></p>
+    </div>
+    <div class="card callout">
+      {{ content }}
+    </div>
+  </section>
+</div>

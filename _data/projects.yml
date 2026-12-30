@@ -1,0 +1,41 @@
+# Surveys, missions and collaborations. Use these ids in institutes.yml and people/*.yml.
+- id: euclid
+  name: Euclid
+  url: https://www.esa.int/Science_Exploration/Space_Science/Euclid
+- id: rubin
+  name: Rubin / LSST
+  url: https://rubinobservatory.org
+- id: desi
+  name: DESI
+  url: https://www.desi.lbl.gov
+- id: planck
+  name: Planck
+  url: https://www.esa.int/Science_Exploration/Space_Science/Planck
+- id: litebird
+  name: LiteBIRD
+- id: simons-observatory
+  name: Simons Observatory
+  url: https://simonsobservatory.org
+- id: ska
+  name: SKA
+  url: https://www.skao.int
+- id: lisa
+  name: LISA
+  url: https://www.esa.int/Science_Exploration/Space_Science/LISA
+- id: lvk
+  name: LIGO–Virgo–KAGRA
+  url: https://www.virgo-gw.eu
+- id: jwst
+  name: JWST
+  url: https://www.esa.int/Science_Exploration/Space_Science/Webb
+- id: ztf
+  name: ZTF
+  url: https://www.ztf.caltech.edu
+- id: ctao
+  name: CTAO
+  url: https://www.ctao.org
+- id: newathena
+  name: NewAthena
+- id: pfs
+  name: Subaru PFS
+  url: https://pfs.ipmu.jp

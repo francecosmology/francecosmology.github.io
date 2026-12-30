@@ -1,0 +1,277 @@
+# Interface strings. Page text lives in en/ and fr/; this file holds labels
+# reused by layouts, includes and JavaScript.
+en:
+  lang_name: English
+  switch_to: Version française
+  skip: Skip to content
+  tagline: Connecting the cosmology community in France
+  community_badge: A community-run network
+  suggest_idea: Suggest an idea for the site
+  join_slack: Join us on Slack
+  edit_page: Suggest a change on GitHub
+  series: Regular series
+  series_lead: Journal clubs and seminars that meet regularly. Only the next session is shown in the list below.
+  next_session: Next session
+  series_ended: Series ended
+  every_week: "Every {day}"
+  every_2weeks: "Every other {day}"
+  every_month: "{nth} {day} of the month"
+  nth: [1st, 2nd, 3rd, 4th, 5th]
+  until: until
+  recurring: Recurring
+  sample_banner: "Prototype: people and events are fictional examples, and institute details still need checking."
+  footer_text: A community-run network connecting cosmologists across France, organised by volunteers and maintained on a best-effort basis.
+  privacy: Privacy
+  # Common
+  search: Search
+  all: All
+  any: Any
+  reset: Reset filters
+  results: results
+  no_results: No matching entries.
+  website: Website
+  members: members in the directory
+  topics: Topics
+  projects: Projects
+  region: Region
+  institute: Institute
+  position: Position
+  view_people: View people
+  show_on_map: Show on map
+  unverified: Details to be checked
+  # Directory
+  hdr: HDR
+  rank_a: Rank A
+  jury_available: Available for juries
+  defence_languages: Defence languages
+  permanent: Permanent staff
+  non_permanent: Non-permanent (PhD, postdoc, CDD…)
+  location: Location
+  in_france: In France
+  abroad: Outside France
+  outside_france_lab: Outside France (other institute)
+  legend_perm_fr: Permanent, in France
+  legend_perm_abroad: Permanent, outside France
+  legend_temp_fr: Non-permanent, in France
+  legend_temp_abroad: Non-permanent, outside France
+  add_to_jury: Add to jury
+  in_jury: In jury ✓
+  selected: selected for the jury
+  go_to_jury: Check the composition
+  sample: Sample
+  # Jury builder
+  jury_empty: No one selected yet. Add people from the directory.
+  jury_candidate_inst: Candidate's laboratory
+  jury_choose: Choose…
+  jury_role: Role
+  role_member: Member
+  role_rapporteur: Reviewer (rapporteur)
+  role_supervisor: Supervisor
+  remove: Remove
+  external: External
+  internal: Internal
+  check_size: Jury has 4 to 8 members
+  check_rank_a: At least half are rank A (professors or equivalent)
+  check_external: At least half are external to the candidate's institution
+  check_rapporteurs: Two reviewers, both HDR (or equivalent) and external
+  check_gender: Balanced representation of women and men (check manually)
+  check_note: Checks are approximate. "External" is estimated from people's doctoral schools and universities (or their lab's). Your doctoral school's or university's rules always take precedence.
+  copy_list: Copy list
+  copied: Copied!
+  clear: Clear
+  # Funding
+  stage: Career stage
+  stage_phd: PhD
+  stage_postdoc: Postdoc
+  stage_early: Early career
+  stage_established: Established
+  stage_mobility: Mobility
+  scope_national: National
+  scope_european: European
+  scope_mobility: Mobility & international
+  timing: Timing
+  ask_holders: People who can share advice
+  official_site: Official website
+  # Events
+  upcoming: Upcoming
+  past: Past
+  discuss_on: Discuss on
+  type_journal-club: Journal club
+  type_seminar: Seminar
+  type_workshop: Workshop
+  type_conference: Conference
+  type_school: School
+  type_other: Other
+
+  # Added in v2
+  map_label: Map of institutes
+  see_card: See details
+  doctoral_schools: Doctoral schools
+  doctoral_school: Doctoral school
+  university: University
+  teams: Teams
+  team_site: Team website
+  attached_to: Attached to
+  personal_site: Personal website
+  institute_profile: Lab profile
+  jury_type: Type of jury
+  jury_phd: PhD defence
+  jury_hdr: HDR defence
+  candidate_ed: Candidate's doctoral school
+  candidate_university: Candidate's university
+  role_garant: Garant (HDR sponsor)
+  check_size_phd: Jury has 4 to 8 members
+  check_size_hdr: Jury has at least 5 members (often 8 at most)
+  check_rapporteurs_phd: At least 2 reviewers, all HDR (or equivalent) and external
+  check_rapporteurs_hdr: At least 3 reviewers, all HDR (or equivalent), at least 2 external
+  type: Type
+  all_types: All types
+  propose: Add or update information
+  theme_toggle: Switch between light and dark mode
+  search_placeholder: Name, topic, project, lab…
+  legend: Legend
+  needs_js: JavaScript is needed to display the directory.
+  calendar: Calendar
+  cal_subscribe: Subscribe in your calendar app
+  cal_google: Add to Google Calendar
+  cal_download: Download the .ics file
+  cal_copy: Copy the calendar link
+  cal_copied: Link copied ✓
+  cal_note: The calendar updates automatically when events are added.
+  cal_events: See all events
+  filters: Filters
+
+fr:
+  lang_name: Français
+  switch_to: English version
+  skip: Aller au contenu
+  tagline: Relier la communauté de cosmologie en France
+  community_badge: Un réseau animé par la communauté
+  suggest_idea: Proposer une idée pour le site
+  join_slack: Rejoignez-nous sur Slack
+  edit_page: Proposer une modification sur GitHub
+  series: Séries régulières
+  series_lead: Clubs de lecture et séminaires qui ont lieu régulièrement. Seule la prochaine séance apparaît dans la liste ci-dessous.
+  next_session: Prochaine séance
+  series_ended: Série terminée
+  every_week: "Tous les {day}s"
+  every_2weeks: "Un {day} sur deux"
+  every_month: "Le {nth} {day} du mois"
+  nth: [premier, deuxième, troisième, quatrième, cinquième]
+  until: jusqu'au
+  recurring: Récurrent
+  sample_banner: "Prototype : les personnes et événements sont fictifs, et les informations sur les instituts restent à vérifier."
+  footer_text: Un réseau animé par la communauté, qui relie les cosmologistes de toute la France, organisé par des bénévoles et maintenu au mieux de leurs possibilités.
+  privacy: Confidentialité
+  search: Rechercher
+  all: Tous
+  any: Tous
+  reset: Réinitialiser
+  results: résultats
+  no_results: Aucune entrée ne correspond.
+  website: Site web
+  members: membres dans l'annuaire
+  topics: Thématiques
+  projects: Projets
+  region: Région
+  institute: Institut
+  position: Statut
+  view_people: Voir les personnes
+  show_on_map: Voir sur la carte
+  unverified: Informations à vérifier
+  hdr: HDR
+  rank_a: Rang A
+  jury_available: Disponible pour des jurys
+  defence_languages: Langues de soutenance
+  permanent: Permanent·es
+  non_permanent: Non permanent·es (doctorat, postdoc, CDD…)
+  location: Localisation
+  in_france: En France
+  abroad: Hors de France
+  outside_france_lab: Hors de France (autre institut)
+  legend_perm_fr: Permanent·e, en France
+  legend_perm_abroad: Permanent·e, hors de France
+  legend_temp_fr: Non permanent·e, en France
+  legend_temp_abroad: Non permanent·e, hors de France
+  add_to_jury: Ajouter au jury
+  in_jury: Dans le jury ✓
+  selected: sélectionné·e(s) pour le jury
+  go_to_jury: Vérifier la composition
+  sample: Exemple
+  jury_empty: Personne n'est encore sélectionné. Ajoutez des personnes depuis l'annuaire.
+  jury_candidate_inst: Laboratoire du ou de la doctorant·e
+  jury_choose: Choisir…
+  jury_role: Rôle
+  role_member: Membre
+  role_rapporteur: Rapporteur·e
+  role_supervisor: Directeur·rice de thèse
+  remove: Retirer
+  external: Extérieur·e
+  internal: Interne
+  check_size: Le jury compte entre 4 et 8 membres
+  check_rank_a: Au moins la moitié sont de rang A (professeur·es ou assimilé·es)
+  check_external: Au moins la moitié sont extérieur·es à l'établissement
+  check_rapporteurs: Deux rapporteur·es, HDR (ou équivalent) et extérieur·es
+  check_gender: Représentation équilibrée des femmes et des hommes (à vérifier vous-même)
+  check_note: "Vérifications approximatives : le caractère « extérieur » est estimé à partir des écoles doctorales et universités des personnes (ou de leur laboratoire). Les règles de votre école doctorale ou université priment toujours."
+  copy_list: Copier la liste
+  copied: Copié !
+  clear: Vider
+  stage: Étape de carrière
+  stage_phd: Doctorat
+  stage_postdoc: Postdoc
+  stage_early: Début de carrière
+  stage_established: Confirmé·e
+  stage_mobility: Mobilité
+  scope_national: National
+  scope_european: Européen
+  scope_mobility: Mobilité et international
+  timing: Calendrier
+  ask_holders: Personnes pouvant partager leur expérience
+  official_site: Site officiel
+  upcoming: À venir
+  past: Passés
+  discuss_on: Discussion sur
+  type_journal-club: Club de lecture
+  type_seminar: Séminaire
+  type_workshop: Atelier
+  type_conference: Conférence
+  type_school: École
+  type_other: Autre
+  # Ajouts v2
+  map_label: Carte des instituts
+  see_card: Voir la fiche
+  doctoral_schools: Écoles doctorales
+  doctoral_school: École doctorale
+  university: Université
+  teams: Équipes
+  team_site: Site de l'équipe
+  attached_to: Rattachement
+  personal_site: Site personnel
+  institute_profile: Page labo
+  jury_type: Type de jury
+  jury_phd: Soutenance de thèse
+  jury_hdr: Soutenance d'HDR
+  candidate_ed: École doctorale du ou de la candidat·e
+  candidate_university: Université du ou de la candidat·e
+  role_garant: Garant·e (HDR)
+  check_size_phd: Le jury compte entre 4 et 8 membres
+  check_size_hdr: Le jury compte au moins 5 membres (souvent 8 au maximum)
+  check_rapporteurs_phd: Au moins 2 rapporteur·es, tou·tes HDR (ou équivalent) et extérieur·es
+  check_rapporteurs_hdr: Au moins 3 rapporteur·es, tou·tes HDR (ou équivalent), dont au moins 2 extérieur·es
+  type: Type
+  all_types: Tous les types
+  propose: Ajouter ou modifier des informations
+  theme_toggle: Basculer entre mode clair et mode sombre
+  search_placeholder: Nom, thématique, projet, labo…
+  legend: Légende
+  needs_js: JavaScript est nécessaire pour afficher l'annuaire.
+  calendar: Calendrier
+  cal_subscribe: S'abonner dans votre application d'agenda
+  cal_google: Ajouter à Google Agenda
+  cal_download: Télécharger le fichier .ics
+  cal_copy: Copier le lien du calendrier
+  cal_copied: Lien copié ✓
+  cal_note: Le calendrier se met à jour automatiquement quand des événements sont ajoutés.
+  cal_events: Voir tous les événements
+  filters: Filtres

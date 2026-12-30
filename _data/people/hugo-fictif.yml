@@ -1,0 +1,21 @@
+# FICTIONAL SAMPLE ENTRY – replace with real opt-in data
+sample: true
+first_name: Hugo
+last_name: Fictif
+position: pr
+institute: iap
+university: sorbonne
+doctoral_schools: [ed127]
+hdr: true
+hdr_year: 2010
+topics: [lss, theory, simulations]
+projects: [euclid, desi]
+jury_available: true
+defence_languages: [fr, en]
+links:
+  orcid: https://orcid.org/0000-0002-1825-0097  # ORCID's own documentation example
+  website:
+  profile:
+  ads:
+consent_date: 2026-12-30
+updated: 2026-12-30

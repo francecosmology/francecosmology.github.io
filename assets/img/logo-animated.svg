@@ -1,0 +1,32 @@
+<svg class="fc-orbits" xmlns="http://www.w3.org/2000/svg" viewBox="120 120 784 784" role="img" aria-label="France Cosmology">
+  <style>
+    /* Nested orbits. Every transform pivots on a tangent point or a centre,
+       so the rings stay tangent while they turn and breathe.
+       --fc-period sets the overall tempo (one full turn of the outer orbit). */
+    .fc-orbits { --fc-period: 60s; overflow: visible; }
+    .fc-orbits g { transform-box: view-box; }
+    .fc-orbits .o-lav  { transform-origin: 512px 512px; animation: fc-spin calc(var(--fc-period)) linear infinite; }
+    .fc-orbits .b-lav  { transform-origin: 264px 760px; animation: fc-breathe-lav calc(var(--fc-period) / 6) ease-in-out infinite; }
+    .fc-orbits .o-cyan { transform-origin: 396px 628px; animation: fc-spin calc(var(--fc-period) / 3) linear infinite reverse; }
+    .fc-orbits .b-cyan { transform-origin: 264px 760px; animation: fc-breathe-cyan calc(var(--fc-period) / 10) ease-in-out infinite; }
+    .fc-orbits .b-coral{ transform-origin: 512px 512px; animation: fc-breathe-coral calc(var(--fc-period) / 4) ease-in-out infinite; }
+    .fc-orbits .dot    { animation: fc-twinkle calc(var(--fc-period) / 20) ease-in-out infinite; }
+    @keyframes fc-spin { to { transform: rotate(360deg); } }
+    @keyframes fc-breathe-coral { 50% { transform: scale(.97); } }
+    @keyframes fc-breathe-lav { 50% { transform: scale(.84); } }
+    @keyframes fc-breathe-cyan { 50% { transform: scale(1.35); } }
+    @keyframes fc-twinkle { 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .fc-orbits g, .fc-orbits .dot { animation: none !important; } }
+  </style>
+  <g class="b-coral">
+    <circle cx="512" cy="512" r="350" fill="none" stroke="#FF7A59" stroke-width="28"/>
+    <g class="o-lav"><g class="b-lav">
+      <circle cx="396" cy="628" r="186" fill="none" stroke="#A78BFA" stroke-width="28"/>
+      <g class="o-cyan"><g class="b-cyan">
+        <circle cx="316" cy="708" r="72" fill="none" stroke="#5CE1E6" stroke-width="28"/>
+      </g>
+        <circle class="dot" cx="264" cy="760" r="24" fill="#F4F1FF"/>
+      </g>
+    </g></g>
+  </g>
+</svg>

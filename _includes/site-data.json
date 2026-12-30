@@ -1,0 +1,19 @@
+{% assign lang = page.lang | default: site.default_lang %}{
+  "people": {{ site.data.people | jsonify }},
+  "institutes": {{ site.data.institutes | jsonify }},
+  "topics": {{ site.data.topics | jsonify }},
+  "projects": {{ site.data.projects | jsonify }},
+  "positions": {{ site.data.positions | jsonify }},
+  "organisations": {{ site.data.organisations | jsonify }},
+  "doctoral_schools": {{ site.data.doctoral_schools | jsonify }},
+  "events": {{ site.data.events | jsonify }},
+  "funding": {{ site.data.funding | jsonify }},
+  "regions": {{ site.data.regions | jsonify }},
+  "pages": {
+    {% assign dir = site.pages | where: "ref", "directory" | where: "lang", lang | first %}{% assign jury = site.pages | where: "ref", "phd-jury" | where: "lang", lang | first %}{% assign inst = site.pages | where: "ref", "institutes" | where: "lang", lang | first %}
+    "directory": {{ dir.url | relative_url | jsonify }},
+    "jury": {{ jury.url | relative_url | jsonify }},
+    "institutes": {{ inst.url | relative_url | jsonify }},
+    "repo": {{ site.github_repo | jsonify }}
+  }
+}

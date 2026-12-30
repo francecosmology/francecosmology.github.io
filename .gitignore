@@ -1,0 +1,11 @@
+/_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+/.bundle/
+# Bundler gems at the root only (assets/vendor/ holds Leaflet and must be committed)
+/vendor/
+.DS_Store
+__pycache__/
+submission-report.md
+_config.ci.yml

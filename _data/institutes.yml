@@ -1,0 +1,397 @@
+# Institutes, laboratories and research centres.
+#
+# PROTOTYPE: names, URLs, coordinates, topics and projects were drafted from
+# general knowledge and must be checked (ideally by someone in each lab)
+# before going public. Set `verified: true` once an entry has been checked.
+# teams (optional): [{ name: CosmoStat, url: https://… }]. People whose `team`
+# matches a team name get a link to its website on their directory card.
+#
+# Fields:
+#   id          unique slug (used by people/*.yml → institute)
+#   name        full name
+#   short       acronym shown on cards
+#   parents     supervising bodies (tutelles): ids from organisations.yml
+#   doctoral_schools  usual doctoral schools: ids from doctoral_schools.yml
+#   city, region
+#   lat, lon    approximate coordinates for the map
+#   url         lab website
+#   topics      ids from topics.yml
+#   projects    ids from projects.yml
+#   description {en, fr}
+
+- id: cea-dap
+  name: Département d'Astrophysique (IRFU) / UMR AIM
+  short: CEA DAp / AIM
+  parents: [cea, irfu, cnrs, u-paris-cite]
+  doctoral_schools: [ed127]
+  city: Gif-sur-Yvette
+  region: Île-de-France
+  lat: 48.7104       # Orme des Merisiers, building 709 (OpenStreetMap)
+  lon: 2.1483
+  url: https://irfu.cea.fr/dap/
+  teams:
+    - { name: LCEG, url: "https://irfu.cea.fr/en/dap/cosmology-and-galaxy-evolution" }
+    - { name: CosmoStat, url: "https://www.cosmostat.org/" }
+  topics: [weak-lensing, clusters, galaxy-evolution, statistics-ml, instrumentation, simulations]
+  projects: [euclid, jwst]
+  verified: false
+  description:
+    en: Astrophysics department of CEA Paris-Saclay, home of the AIM joint research unit, with groups working on cosmology, galaxies and space instrumentation.
+    fr: Département d'astrophysique du CEA Paris-Saclay, siège de l'UMR AIM, avec des équipes en cosmologie, galaxies et instrumentation spatiale.
+
+- id: cea-dphp
+  name: Département de Physique des Particules (IRFU)
+  short: CEA DPhP
+  parents: [cea, irfu]
+  doctoral_schools: [ed576]
+  city: Gif-sur-Yvette
+  region: Île-de-France
+  lat: 48.7215       # CEA Paris-Saclay, building 141 (OpenStreetMap)
+  lon: 2.1488
+  url: https://irfu.cea.fr/dphp/
+  topics: [lss, dark-energy, supernovae, cmb]
+  projects: [desi, rubin]
+  verified: false
+  description:
+    en: Particle physics department of CEA IRFU with an observational cosmology group involved in spectroscopic and photometric surveys.
+    fr: Département de physique des particules de l'IRFU, avec un groupe de cosmologie observationnelle impliqué dans des relevés spectroscopiques et photométriques.
+
+- id: ipht
+  name: Institut de Physique Théorique
+  short: IPhT
+  parents: [cea, cnrs]
+  doctoral_schools: [ed564]
+  city: Gif-sur-Yvette
+  region: Île-de-France
+  lat: 48.7071       # Orme des Merisiers, building 774 (OpenStreetMap)
+  lon: 2.1456
+  url: https://www.ipht.fr
+  topics: [theory, lss, early-universe, dark-energy]
+  projects: [euclid]
+  verified: false
+  description:
+    en: Theoretical physics institute at CEA Paris-Saclay with a strong cosmology and gravitation group.
+    fr: Institut de physique théorique du CEA Paris-Saclay, avec un groupe important en cosmologie et gravitation.
+
+- id: ijclab
+  name: Laboratoire de Physique des 2 Infinis Irène Joliot-Curie
+  short: IJCLab
+  parents: [cnrs, u-paris-saclay, u-paris-cite]
+  doctoral_schools: [ed576]
+  city: Orsay
+  region: Île-de-France
+  lat: 48.6990
+  lon: 2.1820
+  url: https://www.ijclab.in2p3.fr
+  topics: [supernovae, lss, gravitational-waves, instrumentation, theory]
+  projects: [rubin, lvk]
+  verified: false
+  description:
+    en: Large IN2P3 laboratory covering particle, nuclear and astroparticle physics, including cosmology and gravitational-wave groups.
+    fr: Grand laboratoire de l'IN2P3 couvrant physique des particules, nucléaire et astroparticules, dont des groupes en cosmologie et ondes gravitationnelles.
+
+- id: ias
+  name: Institut d'Astrophysique Spatiale
+  short: IAS
+  parents: [cnrs, u-paris-saclay]
+  doctoral_schools: [ed127]
+  city: Orsay
+  region: Île-de-France
+  lat: 48.7005
+  lon: 2.1760
+  url: https://www.ias.universite-paris-saclay.fr
+  topics: [cmb, clusters, galaxy-evolution, instrumentation]
+  projects: [planck, litebird]
+  verified: false
+  description:
+    en: Space astrophysics institute with a cosmology team working on the CMB and galaxy clusters.
+    fr: Institut d'astrophysique spatiale avec une équipe de cosmologie travaillant sur le CMB et les amas de galaxies.
+
+- id: llr
+  name: Laboratoire Leprince-Ringuet
+  short: LLR
+  parents: [cnrs, polytechnique]
+  doctoral_schools: [ed576]
+  city: Palaiseau
+  region: Île-de-France
+  lat: 48.7130
+  lon: 2.2110
+  url: https://llr.in2p3.fr
+  topics: [astroparticle]
+  projects: [ctao]
+  verified: false
+  description:
+    en: Particle physics laboratory at École polytechnique with high-energy astroparticle activities.
+    fr: Laboratoire de physique des particules de l'École polytechnique avec des activités en astroparticules de haute énergie.
+
+- id: iap
+  name: Institut d'Astrophysique de Paris
+  short: IAP
+  parents: [cnrs, sorbonne]
+  doctoral_schools: [ed127]
+  city: Paris
+  region: Île-de-France
+  lat: 48.8370
+  lon: 2.3364
+  url: https://www.iap.fr
+  topics: [lss, weak-lensing, cmb, galaxy-evolution, early-universe, simulations, theory]
+  projects: [euclid, planck, jwst]
+  verified: false
+  description:
+    en: One of the largest astrophysics institutes in France, with major activity in observational and theoretical cosmology.
+    fr: L'un des plus grands instituts d'astrophysique en France, avec une forte activité en cosmologie observationnelle et théorique.
+
+- id: apc
+  name: Astroparticule et Cosmologie
+  short: APC
+  parents: [cnrs, u-paris-cite]
+  doctoral_schools: [ed560]
+  city: Paris
+  region: Île-de-France
+  lat: 48.8290
+  lon: 2.3820
+  url: https://apc.u-paris.fr
+  topics: [cmb, gravitational-waves, lss, astroparticle, theory]
+  projects: [litebird, lisa, lvk, euclid, rubin]
+  verified: false
+  description:
+    en: Laboratory dedicated to astroparticle physics and cosmology, from the CMB to gravitational waves.
+    fr: Laboratoire dédié aux astroparticules et à la cosmologie, du CMB aux ondes gravitationnelles.
+
+- id: lpnhe
+  name: Laboratoire de Physique Nucléaire et de Hautes Énergies
+  short: LPNHE
+  parents: [cnrs, sorbonne, u-paris-cite]
+  doctoral_schools: []
+  city: Paris
+  region: Île-de-France
+  lat: 48.8466
+  lon: 2.3567
+  url: https://lpnhe.in2p3.fr
+  topics: [supernovae, dark-energy, lss]
+  projects: [rubin, desi, ztf]
+  verified: false
+  description:
+    en: IN2P3 laboratory with a cosmology group focused on supernovae and large surveys.
+    fr: Laboratoire de l'IN2P3 avec un groupe de cosmologie centré sur les supernovae et les grands relevés.
+
+- id: obspm
+  name: Observatoire de Paris – PSL
+  short: ObsParis
+  parents: [cnrs, psl]
+  doctoral_schools: [ed127]
+  city: Paris / Meudon
+  region: Île-de-France
+  lat: 48.8364
+  lon: 2.3366
+  url: https://www.observatoiredeparis.psl.eu
+  topics: [galaxy-evolution, reionisation, theory, simulations]
+  projects: [euclid, ska]
+  verified: false
+  description:
+    en: Observatory hosting several laboratories with cosmology and galaxy-evolution teams (team structure to be detailed).
+    fr: Observatoire regroupant plusieurs laboratoires avec des équipes en cosmologie et évolution des galaxies (structure des équipes à préciser).
+
+- id: cppm
+  name: Centre de Physique des Particules de Marseille
+  short: CPPM
+  parents: [cnrs, amu]
+  doctoral_schools: [ed352]
+  city: Marseille
+  region: Provence-Alpes-Côte d'Azur
+  lat: 43.2120
+  lon: 5.4370
+  url: https://www.cppm.in2p3.fr
+  topics: [lss, dark-energy, weak-lensing, instrumentation]
+  projects: [euclid, desi, rubin]
+  verified: false
+  description:
+    en: Particle physics laboratory on the Luminy campus with an observational cosmology group.
+    fr: Laboratoire de physique des particules sur le campus de Luminy avec un groupe de cosmologie observationnelle.
+
+- id: lam
+  name: Laboratoire d'Astrophysique de Marseille
+  short: LAM
+  parents: [cnrs, amu, cnes]
+  doctoral_schools: [ed352]
+  city: Marseille
+  region: Provence-Alpes-Côte d'Azur
+  lat: 43.3426
+  lon: 5.4366
+  url: https://www.lam.fr
+  topics: [galaxy-evolution, lss, clusters, instrumentation]
+  projects: [euclid, pfs]
+  verified: false
+  description:
+    en: Astrophysics laboratory with strong galaxy-survey and space-instrumentation activities.
+    fr: Laboratoire d'astrophysique avec de fortes activités en relevés de galaxies et instrumentation spatiale.
+
+- id: cpt
+  name: Centre de Physique Théorique
+  short: CPT
+  parents: [cnrs, amu, u-toulon]
+  doctoral_schools: [ed352]
+  city: Marseille
+  region: Provence-Alpes-Côte d'Azur
+  lat: 43.2310
+  lon: 5.4390
+  url: https://www.cpt.univ-mrs.fr
+  topics: [theory, early-universe, dark-energy]
+  projects: []
+  verified: false
+  description:
+    en: Theoretical physics centre with a cosmology and quantum gravity team.
+    fr: Centre de physique théorique avec une équipe en cosmologie et gravité quantique.
+
+- id: lagrange
+  name: Laboratoire Lagrange (Observatoire de la Côte d'Azur)
+  short: Lagrange
+  parents: [cnrs, oca, unica]
+  doctoral_schools: [ed364]
+  city: Nice
+  region: Provence-Alpes-Côte d'Azur
+  lat: 43.7255
+  lon: 7.3000
+  url: https://lagrange.oca.eu
+  topics: [gravitational-waves, galaxy-evolution, theory]
+  projects: [lisa, lvk]
+  verified: false
+  description:
+    en: Astrophysics laboratory of the Observatoire de la Côte d'Azur, including gravitation and galaxy teams.
+    fr: Laboratoire d'astrophysique de l'Observatoire de la Côte d'Azur, avec des équipes en gravitation et galaxies.
+
+- id: cral
+  name: Centre de Recherche Astrophysique de Lyon
+  short: CRAL
+  parents: [cnrs, lyon1, ens-lyon]
+  doctoral_schools: [ed52]
+  city: Saint-Genis-Laval
+  region: Auvergne-Rhône-Alpes
+  lat: 45.6970
+  lon: 4.7870
+  url: https://cral.univ-lyon1.fr
+  topics: [galaxy-evolution, simulations, reionisation]
+  projects: []
+  verified: false
+  description:
+    en: Astrophysics research centre with galaxy formation and simulation groups.
+    fr: Centre de recherche en astrophysique avec des groupes en formation des galaxies et simulations.
+
+- id: ip2i
+  name: Institut de Physique des 2 Infinis de Lyon
+  short: IP2I
+  parents: [cnrs, lyon1]
+  doctoral_schools: [ed52]
+  city: Villeurbanne
+  region: Auvergne-Rhône-Alpes
+  lat: 45.7790
+  lon: 4.8680
+  url: https://www.ip2i.in2p3.fr
+  topics: [lss, supernovae, dark-matter, gravitational-waves]
+  projects: [euclid]
+  verified: false
+  description:
+    en: IN2P3 laboratory in Lyon with cosmology, dark matter and gravitational-wave activities.
+    fr: Laboratoire de l'IN2P3 à Lyon avec des activités en cosmologie, matière noire et ondes gravitationnelles.
+
+- id: lpsc
+  name: Laboratoire de Physique Subatomique et de Cosmologie
+  short: LPSC
+  parents: [cnrs, uga, grenoble-inp]
+  doctoral_schools: [ed47]
+  city: Grenoble
+  region: Auvergne-Rhône-Alpes
+  lat: 45.1980
+  lon: 5.7080
+  url: https://lpsc.in2p3.fr
+  topics: [clusters, cmb, instrumentation, theory]
+  projects: []
+  verified: false
+  description:
+    en: Subatomic physics and cosmology laboratory with millimetre instrumentation and cluster cosmology.
+    fr: Laboratoire de physique subatomique et de cosmologie, avec instrumentation millimétrique et cosmologie des amas.
+
+- id: lapp
+  name: Laboratoire d'Annecy de Physique des Particules
+  short: LAPP
+  parents: [cnrs, usmb]
+  doctoral_schools: []
+  city: Annecy
+  region: Auvergne-Rhône-Alpes
+  lat: 45.9180
+  lon: 6.1380
+  url: https://lapp.in2p3.fr
+  topics: [gravitational-waves, astroparticle, lss]
+  projects: [lvk, rubin, ctao]
+  verified: false
+  description:
+    en: Particle physics laboratory with gravitational-wave, gamma-ray and survey cosmology groups.
+    fr: Laboratoire de physique des particules avec des groupes en ondes gravitationnelles, rayons gamma et cosmologie des relevés.
+
+- id: lapth
+  name: Laboratoire d'Annecy de Physique Théorique
+  short: LAPTh
+  parents: [cnrs, usmb]
+  doctoral_schools: []
+  city: Annecy
+  region: Auvergne-Rhône-Alpes
+  lat: 45.9190
+  lon: 6.1395
+  url: https://lapth.cnrs.fr
+  topics: [theory, dark-matter, astroparticle, early-universe]
+  projects: []
+  verified: false
+  description:
+    en: Theoretical physics laboratory with astroparticle and cosmology theory.
+    fr: Laboratoire de physique théorique avec de la théorie en astroparticules et cosmologie.
+
+- id: irap
+  name: Institut de Recherche en Astrophysique et Planétologie
+  short: IRAP
+  parents: [cnrs, u-toulouse, cnes]
+  doctoral_schools: [ed173]
+  city: Toulouse
+  region: Occitanie
+  lat: 43.5620
+  lon: 1.4650
+  url: https://www.irap.omp.eu
+  topics: [clusters, galaxy-evolution, cmb, astroparticle, instrumentation]
+  projects: [planck, newathena]
+  verified: false
+  description:
+    en: Astrophysics and planetology institute with cosmology, galaxies and high-energy groups.
+    fr: Institut d'astrophysique et de planétologie avec des groupes en cosmologie, galaxies et hautes énergies.
+
+- id: lupm
+  name: Laboratoire Univers et Particules de Montpellier
+  short: LUPM
+  parents: [cnrs, u-montpellier]
+  doctoral_schools: [ed166]
+  city: Montpellier
+  region: Occitanie
+  lat: 43.6320
+  lon: 3.8640
+  url: https://www.lupm.in2p3.fr
+  topics: [astroparticle, dark-matter, theory]
+  projects: [ctao]
+  verified: false
+  description:
+    en: Laboratory covering astroparticle physics, cosmology and dark matter.
+    fr: Laboratoire couvrant astroparticules, cosmologie et matière noire.
+
+- id: obas
+  name: Observatoire Astronomique de Strasbourg
+  short: ObAS
+  parents: [cnrs, unistra]
+  doctoral_schools: [ed182]
+  city: Strasbourg
+  region: Grand Est
+  lat: 48.5830
+  lon: 7.7680
+  url: https://astro.unistra.fr
+  topics: [galaxy-evolution, dark-matter, simulations]
+  projects: []
+  verified: false
+  description:
+    en: Observatory with galaxy and near-field cosmology teams.
+    fr: Observatoire avec des équipes en galaxies et cosmologie locale.

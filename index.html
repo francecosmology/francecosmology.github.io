@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+<link rel="alternate" hreflang="fr" href="{{ '/fr/' | absolute_url }}">
+<script>
+  var langs = (navigator.languages || [navigator.language || "en"]).join(",").toLowerCase();
+  var fr = /(^|,)fr/.test(langs) && langs.indexOf("fr") < (langs.indexOf("en") === -1 ? 1e9 : langs.indexOf("en"));
+  location.replace("{{ site.baseurl }}/" + (fr ? "fr" : "en") + "/");
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+<main class="container" style="padding:4rem 1rem;text-align:center">
+  <h1>France Cosmology</h1>
+  <p><a href="{{ '/en/' | relative_url }}">English</a> · <a href="{{ '/fr/' | relative_url }}">Français</a></p>
+</main>
+</body>
+</html>

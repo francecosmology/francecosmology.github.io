@@ -1,0 +1,62 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign events = site.data.events | sort: "start" %}
+{% assign limit = include.limit | default: 1000 %}
+{% assign lang = page.lang %}
+<div class="event-list{% if include.compact %} event-list-compact{% endif %}" data-events data-limit="{{ limit }}"{% if include.upcoming_only %} data-upcoming-only{% endif %}>
+{% unless include.compact %}
+  {% assign regions = site.data.institutes | map: "region" | uniq | sort %}
+  {% assign sorted_proj = site.data.projects | sort: "name" %}
+  <form class="filters filters-events" data-event-filters onsubmit="return false">
+    <label class="field">
+      <span>{{ t.type }}</span>
+      <select name="type">
+        <option value="">{{ t.all_types }}</option>
+        {% assign types = "journal-club,seminar,workshop,conference,school,other" | split: "," %}
+        {% for ty in types %}{% assign k = "type_" | append: ty %}<option value="{{ ty }}">{{ t[k] }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="field">
+      <span>{{ t.region }}</span>
+      <select name="region">
+        <option value="">{{ t.all }}</option>
+        {% for r in regions %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+        <option value="International">International</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>{{ t.topics }}</span>
+      <select name="topic">
+        <option value="">{{ t.all }}</option>
+        {% for tp in site.data.topics %}<option value="{{ tp.id }}">{{ tp[lang] }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="field">
+      <span>{{ t.projects }}</span>
+      <select name="project">
+        <option value="">{{ t.all }}</option>
+        {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <p class="filter-count" aria-live="polite"></p>
+  </form>
+  <div class="subscribe">{% include calendar-menu.html %}</div>
+  {% assign series = events | where_exp: "e", "e.repeat" %}
+  {% if series.size > 0 %}
+  <h2 data-heading="series">{{ t.series }}</h2>
+  <p class="muted">{{ t.series_lead }}</p>
+  <ol class="events series-list" data-group="series">
+    {% for e in series %}{% include event-item.html e=e card=true %}{% endfor %}
+  </ol>
+  {% endif %}
+  <h2 data-heading="upcoming">{{ t.upcoming }}</h2>
+{% endunless %}
+  <ol class="events" data-group="upcoming">
+  {% for e in events %}
+    {% include event-item.html e=e compact=include.compact %}
+  {% endfor %}
+  </ol>
+{% unless include.compact %}
+  <h2 data-heading="past">{{ t.past }}</h2>
+  <ol class="events events-past" data-group="past"></ol>
+{% endunless %}
+</div>

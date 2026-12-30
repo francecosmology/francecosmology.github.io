@@ -1,0 +1,24 @@
+name: "Idea for the website / Idée pour le site"
+description: Suggest new content, a new page or an improvement. / Proposez un contenu, une page ou une amélioration.
+title: "[idea] "
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Any idea is welcome: a resource we should list, a page that would help PhD students, a feature… You can write in English or French.
+        Merci ! Toute idée est bienvenue : une ressource à ajouter, une page utile aux doctorant·es, une fonctionnalité… En anglais ou en français.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / Votre idée
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who would it help, and how? / À qui cela servirait-il, et comment ?
+  - type: input
+    id: links
+    attributes:
+      label: Useful links (optional) / Liens utiles (facultatif)

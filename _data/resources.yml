@@ -1,0 +1,107 @@
+# Useful resources, grouped in sections.
+- id: careers
+  title: { en: Careers & recruitment, fr: Carrières et recrutement }
+  items:
+    - title: { en: CNRS researcher competitions (concours CR/DR), fr: Concours chercheur·es du CNRS (CR/DR) }
+      url: https://www.cnrs.fr
+      description:
+        en: Annual national competitions; registration usually opens in December and closes in January.
+        fr: Concours nationaux annuels ; inscriptions généralement ouvertes de décembre à janvier.
+    - title: { en: University positions (MCF/PR) and qualification, fr: Postes universitaires (MCF/PR) et qualification }
+      url: https://www.galaxie.enseignementsup-recherche.gouv.fr
+      description:
+        en: Positions are advertised on Galaxie. Check whether qualification by the CNU is required for your case.
+        fr: Les postes sont publiés sur Galaxie. Vérifiez si la qualification par le CNU est requise dans votre cas.
+    - title: { en: CNAP astronomer positions (Astronomy section), fr: Postes d'astronome du CNAP (section Astronomie) }
+      url: https://cnap.obspm.fr
+      description:
+        en: Website of the CNAP Astronomy section, which runs the yearly AA and astronomer competitions. Instructions for applicants, timetable, and reports on past competitions (number of posts, applications, auditions).
+        fr: Site de la section Astronomie du CNAP, qui organise chaque année les concours d'astronome adjoint·e et d'astronome. Instructions aux candidat·es, calendrier et comptes rendus des concours précédents (postes, candidatures, auditions).
+    - title: { en: AAS Job Register, fr: AAS Job Register }
+      url: https://jobregister.aas.org
+      description:
+        en: International listing of postdoc and faculty positions in astronomy.
+        fr: Liste internationale de postes postdoctoraux et permanents en astronomie.
+
+- id: phd-hdr
+  title: { en: PhD & HDR, fr: Doctorat et HDR }
+  items:
+    - title: { en: Building a PhD or HDR jury, fr: Composer un jury de thèse ou d'HDR }
+      page: phd-jury
+      description:
+        en: Summary of the composition rules, plus a jury builder linked to the directory.
+        fr: Résumé des règles de composition, avec un outil de constitution lié à l'annuaire.
+    - title: { en: Research careers in France, fr: Les carrières de la recherche en France }
+      page: careers
+      description:
+        en: Rank A, HDR, CNRS vs university vs CNAP vs CEA positions, and the routes to a permanent job.
+        fr: Rang A, HDR, postes CNRS, universitaires, CNAP et CEA, et les voies vers un poste permanent.
+    - title: { en: Arrêté du 25 mai 2016 (doctoral training), fr: Arrêté du 25 mai 2016 (formation doctorale) }
+      url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000032587086
+      description:
+        en: The legal text setting the national framework for the doctorate (consolidated version).
+        fr: Texte fixant le cadre national de la formation doctorale (version consolidée).
+    - title: { en: Habilitation à diriger des recherches (HDR), fr: Habilitation à diriger des recherches (HDR) }
+      description:
+        en: Each university defines its own procedure; ask your doctoral school or the university's research office.
+        fr: Chaque université définit sa procédure ; renseignez-vous auprès de votre école doctorale ou de la direction de la recherche.
+
+- id: doctoral-schools
+  title: { en: Doctoral schools, fr: Écoles doctorales }
+  from_data: doctoral_schools
+  intro:
+    en: Doctoral schools (écoles doctorales, ED) enrol PhD students and set the local rules for defences and juries. These are the main ones for cosmology-related PhDs.
+    fr: Les écoles doctorales (ED) inscrivent les doctorant·es et fixent les règles locales de soutenance et de jury. Voici les principales pour les thèses liées à la cosmologie.
+  items: []
+
+- id: computing
+  title: { en: Computing, fr: Calcul }
+  items:
+    - title: { en: CC-IN2P3, fr: CC-IN2P3 }
+      url: https://cc.in2p3.fr
+      description:
+        en: IN2P3 computing centre in Lyon, used by many surveys and collaborations.
+        fr: Centre de calcul de l'IN2P3 à Lyon, utilisé par de nombreux relevés et collaborations.
+    - title: { en: GENCI (national HPC allocations), fr: GENCI (allocations HPC nationales) }
+      url: https://www.genci.fr
+      description:
+        en: Calls for computing hours on national supercomputers (IDRIS, CINES, TGCC).
+        fr: Appels à heures de calcul sur les supercalculateurs nationaux (IDRIS, CINES, TGCC).
+
+- id: community
+  title: { en: Community & national bodies, fr: Communauté et instances nationales }
+  items:
+    - title: { en: SF2A, fr: SF2A }
+      url: https://sf2a.eu
+      description:
+        en: French society of astronomy and astrophysics; organises the annual "Journées de la SF2A".
+        fr: Société française d'astronomie et d'astrophysique ; organise les Journées annuelles de la SF2A.
+    - title: { en: CNRS-INSU, fr: CNRS-INSU }
+      url: https://www.insu.cnrs.fr
+      description:
+        en: CNRS institute for Earth sciences and astronomy, which runs the national programmes.
+        fr: Institut national des sciences de l'Univers du CNRS, qui pilote les programmes nationaux.
+    - title: { en: CNRS-IN2P3, fr: CNRS-IN2P3 }
+      url: https://www.in2p3.cnrs.fr
+      description:
+        en: CNRS institute for nuclear and particle physics, home to many cosmology groups.
+        fr: Institut national de physique nucléaire et de physique des particules du CNRS, où se trouvent de nombreux groupes de cosmologie.
+    - title: { en: France Cosmology on Slack, fr: France Cosmology sur Slack }
+      slack: true
+      description:
+        en: Journal clubs, events and discussions across the community.
+        fr: Clubs de lecture, événements et discussions dans toute la communauté.
+
+- id: schools
+  title: { en: Schools & training, fr: Écoles et formations }
+  items:
+    - title: { en: École de Physique des Houches, fr: École de Physique des Houches }
+      url: https://www.houches-school-physics.com
+      description:
+        en: Regular schools and workshops, some dedicated to cosmology.
+        fr: Écoles et ateliers réguliers, dont certains consacrés à la cosmologie.
+    - title: { en: Institut d'Études Scientifiques de Cargèse, fr: Institut d'Études Scientifiques de Cargèse }
+      url: https://www.iesc.univ-corse.fr
+      description:
+        en: Summer schools in Corsica, including astroparticle and cosmology topics.
+        fr: Écoles d'été en Corse, y compris sur les astroparticules et la cosmologie.

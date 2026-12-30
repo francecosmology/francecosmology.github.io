@@ -1,0 +1,52 @@
+{% assign t = site.data.i18n[page.lang] %}
+<div class="propose" id="propose">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-kind="person">👤 <span data-l="kind_person"></span></button>
+    <button type="button" role="tab" data-kind="institute">🔭 <span data-l="kind_institute"></span></button>
+    <button type="button" role="tab" data-kind="event">📅 <span data-l="kind_event"></span></button>
+    <button type="button" role="tab" data-kind="project">🛰️ <span data-l="kind_project"></span></button>
+    <button type="button" role="tab" data-kind="funding">💶 <span data-l="kind_funding"></span></button>
+  </div>
+  <div class="propose-grid">
+    <form class="propose-form card" novalidate onsubmit="return false">
+      <div class="propose-head">
+        <label class="field">
+          <span data-l="action"></span>
+          <select name="_action"></select>
+        </label>
+        <label class="field grow" data-existing>
+          <span data-l="existing"></span>
+          <select name="_existing"></select>
+        </label>
+      </div>
+      <div class="propose-fields"></div>
+      <label class="field">
+        <span data-l="notes"></span>
+        <textarea name="_notes" rows="2"></textarea>
+      </label>
+      <p class="form-errors" role="alert" hidden></p>
+      <div class="propose-actions">
+        <button type="button" class="btn" data-queue></button>
+        <button type="button" class="btn-link" data-reset-form></button>
+      </div>
+    </form>
+    <aside class="propose-preview">
+      <h3 data-l="preview"></h3>
+      <pre><code class="yaml-preview"></code></pre>
+    </aside>
+  </div>
+</div>
+
+<div class="pending-bar" id="pending-bar" hidden>
+  <div class="container pending-inner">
+    <div>
+      <strong class="pending-count"></strong>
+      <ul class="pending-list"></ul>
+    </div>
+    <div class="pending-actions">
+      <button type="button" class="btn" data-submit></button>
+      <button type="button" class="btn-link" data-copy-pending></button>
+      <button type="button" class="btn-link" data-clear-pending></button>
+    </div>
+  </div>
+</div>

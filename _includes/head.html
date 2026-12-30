@@ -1,0 +1,36 @@
+{% assign t = site.data.i18n[page.lang] %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.ref == "home" %}{{ site.title }} · {{ t.tagline }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+{% capture desc %}{% if page.lead %}{{ page.lead | markdownify | strip_html | strip_newlines | strip }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
+<meta name="description" content="{{ desc | escape }}">
+{% assign versions = site.pages | where: "ref", page.ref %}
+{% for v in versions %}
+<link rel="alternate" hreflang="{{ v.lang }}" href="{{ v.url | absolute_url }}">
+{% endfor %}
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicon-64.png' | relative_url }}" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<meta name="theme-color" content="#0B0D21">
+<script>
+  // Theme chosen with the header toggle (light/dark), else the system setting
+  (function () {
+    var d = document.documentElement, s = null;
+    try { s = localStorage.getItem("fc-theme"); } catch (e) {}
+    if (s === "light" || s === "dark") d.setAttribute("data-theme", s);
+    d.setAttribute("data-theme-effective", s || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  })();
+</script>
+<meta property="og:title" content="{{ page.title }} · {{ site.title }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:locale" content="{% if page.lang == 'fr' %}fr_FR{% else %}en_GB{% endif %}">
+<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ '/assets/img/logo-wordmark-dark.png' | absolute_url }}">
+<link rel="preload" href="{{ '/assets/fonts/space-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% if page.map %}
+<link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+{% endif %}

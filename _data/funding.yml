@@ -1,0 +1,138 @@
+# Funding schemes, grouped on the page by `scope`.
+# `stages` are used as filters: phd, postdoc, early, established, mobility.
+# `timing` is indicative only: always check the official call.
+# `holders` (optional): directory ids of people happy to share advice on this scheme.
+
+- id: anr-aapg
+  scope: national
+  name: ANR – Appel à projets générique (JCJC, PRC, PRCI…)
+  url: https://anr.fr
+  stages: [early, established]
+  holders: [lea-modele, camille-exemple]
+  timing:
+    en: Annual call, usually published in summer, with pre-proposals in autumn and full proposals the following spring.
+    fr: Appel annuel, généralement publié l'été, pré-propositions à l'automne et propositions complètes au printemps suivant.
+  description:
+    en: The main French project funding call. JCJC (young researchers) funds a first independent project; PRC/PRCI fund collaborative and international projects.
+    fr: Principal appel à projets français. Le JCJC (jeunes chercheur·es) finance un premier projet indépendant ; les PRC/PRCI financent des projets collaboratifs et internationaux.
+
+- id: cnes
+  scope: national
+  name: CNES – PhD and postdoctoral fellowships
+  url: https://cnes.fr
+  stages: [phd, postdoc]
+  holders: [sofia-ebauche]
+  timing:
+    en: Annual call, typically early in the year (check the CNES website for dates).
+    fr: Appel annuel, généralement en début d'année (dates sur le site du CNES).
+  description:
+    en: Co-funded PhD grants and postdoctoral fellowships for space-related research, including space cosmology missions.
+    fr: Allocations doctorales cofinancées et contrats postdoctoraux pour la recherche spatiale, y compris les missions de cosmologie.
+
+- id: insu-programmes
+  scope: national
+  name: CNRS-INSU national programmes (PNCG, PNHE…)
+  url: https://www.insu.cnrs.fr
+  stages: [postdoc, early, established]
+  timing:
+    en: Yearly calls, usually in autumn, for workshops, travel and small equipment.
+    fr: Appels annuels, en général à l'automne, pour ateliers, missions et petit équipement.
+  description:
+    en: National programmes such as the Programme National Cosmologie et Galaxies (PNCG) fund community activities and small projects.
+    fr: Les programmes nationaux, comme le Programme National Cosmologie et Galaxies (PNCG), financent des activités de la communauté et de petits projets.
+
+- id: pepr-origins
+  scope: national
+  name: France 2030 – PEPR Origins
+  stages: [phd, postdoc, established]
+  timing:
+    en: Calls and positions announced by the programme; check its website.
+    fr: Appels et postes annoncés par le programme ; consulter son site.
+  description:
+    en: National priority research programme on the origins of the Universe and life, funding PhDs, postdocs and projects.
+    fr: Programme et équipement prioritaire de recherche sur les origines de l'Univers et de la vie, finançant thèses, postdocs et projets.
+
+- id: idex
+  scope: national
+  name: University and IdEx programmes
+  stages: [phd, postdoc, early]
+  timing:
+    en: Varies by university (e.g. doctoral school contracts in spring, postdoc and "chaire" calls during the year).
+    fr: Variable selon les universités (contrats doctoraux au printemps, appels postdoc et chaires au cours de l'année).
+  description:
+    en: Universities and IdEx/I-SITE initiatives (Paris-Saclay, PSL, Université Paris Cité, Aix-Marseille, Université Côte d'Azur…) run their own PhD, postdoc and starting-grant schemes.
+    fr: Les universités et initiatives IdEx/I-SITE (Paris-Saclay, PSL, Université Paris Cité, Aix-Marseille, Université Côte d'Azur…) proposent leurs propres financements de thèse, postdoc et d'installation.
+
+- id: loreal-unesco
+  scope: national
+  name: L'Oréal–UNESCO For Women in Science (France)
+  url: https://www.fondationloreal.com
+  stages: [phd, postdoc]
+  timing:
+    en: Annual call; check the foundation's website.
+    fr: Appel annuel ; consulter le site de la fondation.
+  description:
+    en: Fellowships for women PhD students and postdocs in science.
+    fr: Bourses pour les doctorantes et postdoctorantes en sciences.
+
+- id: erc
+  scope: european
+  name: ERC – Starting, Consolidator, Advanced, Synergy, Proof of Concept
+  url: https://erc.europa.eu
+  stages: [early, established]
+  holders: [hugo-fictif]
+  timing:
+    en: One call per grant type per year; deadlines are set in the ERC Work Programme (Starting usually in autumn).
+    fr: Un appel par type de bourse et par an ; dates fixées dans le programme de travail de l'ERC (Starting généralement à l'automne).
+  description:
+    en: Large individual grants for frontier research, by career stage from 2 years after the PhD. National contact points and lab support offices can help with the application.
+    fr: Grandes bourses individuelles pour la recherche exploratoire, par étape de carrière dès 2 ans après la thèse. Les points de contact nationaux et les services d'appui des labos aident à la candidature.
+
+- id: msca-pf
+  scope: european
+  name: MSCA Postdoctoral Fellowships
+  url: https://marie-sklodowska-curie-actions.ec.europa.eu
+  stages: [postdoc]
+  holders: [sofia-ebauche]
+  timing:
+    en: Annual call, deadline usually in September.
+    fr: Appel annuel, date limite généralement en septembre.
+  description:
+    en: Two-year European fellowships (or longer for global fellowships) that require international mobility.
+    fr: Bourses européennes de deux ans (plus longues pour les bourses globales) avec obligation de mobilité internationale.
+
+- id: msca-dn
+  scope: european
+  name: MSCA Doctoral Networks
+  url: https://marie-sklodowska-curie-actions.ec.europa.eu
+  stages: [phd, established]
+  timing:
+    en: Annual call, deadline usually in late autumn.
+    fr: Appel annuel, date limite généralement en fin d'automne.
+  description:
+    en: Funds networks of institutions training PhD students together; applied for by consortia of supervisors.
+    fr: Finance des réseaux d'établissements formant ensemble des doctorant·es ; demande déposée par des consortiums d'encadrant·es.
+
+- id: phc
+  scope: mobility
+  name: Partenariats Hubert Curien (PHC)
+  url: https://www.campusfrance.org
+  stages: [phd, postdoc, early, established, mobility]
+  timing:
+    en: Bilateral calls, each with its own calendar.
+    fr: Appels bilatéraux, chacun avec son propre calendrier.
+  description:
+    en: Travel and subsistence funding for bilateral collaborations between French and foreign teams.
+    fr: Financement de missions pour des collaborations bilatérales entre équipes françaises et étrangères.
+
+- id: cnrs-international
+  scope: mobility
+  name: CNRS international tools (IEA, IRP…)
+  url: https://www.cnrs.fr
+  stages: [early, established, mobility]
+  timing:
+    en: Annual calls managed by the CNRS institutes.
+    fr: Appels annuels gérés par les instituts du CNRS.
+  description:
+    en: Funding to start or structure international collaborations with partner labs abroad.
+    fr: Financements pour lancer ou structurer des collaborations internationales avec des laboratoires partenaires.

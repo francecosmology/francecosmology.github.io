@@ -1,0 +1,22 @@
+{%- comment -%}
+  Calendar button with subscription options. include.size = "large" for the hero.
+  Feed URLs use site.url, so they point at the public site even in a local preview.
+{%- endcomment -%}
+{% assign t = site.data.i18n[page.lang] %}
+{% capture feed %}{{ site.url }}{{ site.baseurl }}/events.ics{% endcapture %}
+{% assign webcal = feed | replace: "https://", "webcal://" | replace: "http://", "webcal://" %}
+{% assign ev = site.pages | where: "ref", "events" | where: "lang", page.lang | first %}
+<details class="cal-menu">
+  <summary class="btn btn-icon btn-calendar{% if include.size == 'large' %} btn-large{% else %} btn-small{% endif %}">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <span>{{ t.calendar }}</span>
+  </summary>
+  <div class="cal-panel">
+    <a href="{{ webcal }}">{{ t.cal_subscribe }}</a>
+    <a href="https://calendar.google.com/calendar/render?cid={{ webcal | url_encode }}">{{ t.cal_google }}</a>
+    <a href="{{ '/events.ics' | relative_url }}" download>{{ t.cal_download }}</a>
+    <button type="button" data-copy="{{ feed }}" data-copied="{{ t.cal_copied }}">{{ t.cal_copy }}</button>
+    {% unless page.ref == "events" %}<a href="{{ ev.url | relative_url }}">{{ t.cal_events }} →</a>{% endunless %}
+    <small>{{ t.cal_note }}</small>
+  </div>
+</details>

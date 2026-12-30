@@ -1,0 +1,27 @@
+# Weekly: keep one issue listing temporary profiles that are hidden or about to be.
+name: Contract reminders
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # Mondays
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruamel.yaml==0.18.*
+      - run: python scripts/contract_report.py --days 60 > report.md
+      - name: Create or update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Directory: temporary contracts ending soon"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue edit "$num" --body-file report.md
+          else gh issue create --title "$title" --body-file report.md; fi

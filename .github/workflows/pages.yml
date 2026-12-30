@@ -1,0 +1,51 @@
+# Build with Jekyll 4 and deploy to GitHub Pages.
+# In the repo settings: Pages → Source → "GitHub Actions".
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"   # daily rebuild: hides temporary profiles whose contract has ended
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"          # same as local development (Gemfile.lock: Bundler 4)
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v5
+      # Build for whichever repository this runs in, so a fork works as-is:
+      # its own Pages address and sub-path, and "Submit on GitHub" opens issues
+      # (and the bot opens pull requests) in the fork, not the main repo.
+      - name: Site settings for this repository
+        run: |
+          {
+            echo "url: \"${{ steps.pages.outputs.origin }}\""
+            echo "baseurl: \"${{ steps.pages.outputs.base_path }}\""
+            echo "github_repo: \"https://github.com/${{ github.repository }}\""
+          } > _config.ci.yml
+          cat _config.ci.yml
+      - run: bundle exec jekyll build --config _config.yml,_config.ci.yml
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
