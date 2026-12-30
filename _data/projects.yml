@@ -10,9 +10,10 @@
   url: https://www.desi.lbl.gov
 - id: planck
   name: Planck
-  url: https://www.esa.int/Science_Exploration/Space_Science/Planck
+  url: https://www.cosmos.esa.int/web/planck
 - id: litebird
   name: LiteBIRD
+  url: https://www.isas.jaxa.jp/en/missions/spacecraft/future/litebird.html
 - id: simons-observatory
   name: Simons Observatory
   url: https://simonsobservatory.org
@@ -21,7 +22,7 @@
   url: https://www.skao.int
 - id: lisa
   name: LISA
-  url: https://www.esa.int/Science_Exploration/Space_Science/LISA
+  url: https://www.lisamission.org
 - id: lvk
   name: LIGO–Virgo–KAGRA
   url: https://www.virgo-gw.eu
@@ -36,6 +37,7 @@
   url: https://www.ctao.org
 - id: newathena
   name: NewAthena
+  url: https://www.cosmos.esa.int/web/athena
 - id: pfs
   name: Subaru PFS
   url: https://pfs.ipmu.jp

@@ -12,14 +12,14 @@
       </time>
       <div class="event-body">
         <p class="card-kicker">{{ t[type_key] | default: e.type }}{% if e.repeat and include.card == nil %} · <span class="badge badge-recurring" title="{{ t.recurring }}">↻ <span data-schedule>{{ t.recurring }}</span></span>{% endif %}{% if e.sample %} · <span class="badge badge-sample">{{ t.sample }}</span>{% endif %}</p>
-        <h3>{% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.title[lang] | default: e.title.en }} ↗</a>{% else %}{{ e.title[lang] | default: e.title.en }}{% endif %}</h3>
+        <h3>{% if e.url %}<a href="{{ e.url }}" rel="noopener">{{ e.title[lang] | default: e.title.en | escape }} ↗</a>{% else %}{{ e.title[lang] | default: e.title.en | escape }}{% endif %}</h3>
         {% if include.card %}<p class="series-schedule"><span class="badge badge-recurring">↻ <span data-schedule>{{ t.recurring }}</span></span></p>{% endif %}
         {% if include.card %}<p class="meta series-next"><strong>{{ t.next_session }}:</strong> <span data-next>…</span></p>{% endif %}
         {% assign sd = e.start | date: "%Y-%m-%d" %}{% assign ed = e.end | default: e.start | date: "%Y-%m-%d" %}
-        <p class="meta">{% if e.repeat %}{{ e.start | date: "%H:%M" }}{% if e.end %}–{{ e.end | date: "%H:%M" }}{% endif %}{% elsif sd != ed %}{{ e.start | date: "%-d/%m %H:%M" }} → {{ e.end | date: "%-d/%m %H:%M" }}{% else %}{{ e.start | date: "%H:%M" }}{% if e.end %}–{{ e.end | date: "%H:%M" }}{% endif %}{% endif %} · {{ e.location }}{% if region %} · {{ region }}{% endif %}</p>
+        <p class="meta">{% if e.repeat %}{{ e.start | date: "%H:%M" }}{% if e.end %}–{{ e.end | date: "%H:%M" }}{% endif %}{% elsif sd != ed %}{{ e.start | date: "%-d/%m %H:%M" }} → {{ e.end | date: "%-d/%m %H:%M" }}{% else %}{{ e.start | date: "%H:%M" }}{% if e.end %}–{{ e.end | date: "%H:%M" }}{% endif %}{% endif %} · {{ e.location | escape }}{% if region %} · {{ region }}{% endif %}</p>
         {% unless include.compact %}
-        <p>{{ e.description[lang] | default: e.description.en }}</p>
-        {% if e.topics or e.projects %}<ul class="chips">{% for tid in e.topics %}{% assign tp = site.data.topics | where: "id", tid | first %}<li class="chip">{{ tp[lang] }}</li>{% endfor %}{% for pid in e.projects %}{% assign pr = site.data.projects | where: "id", pid | first %}<li>{% if pr.url %}<a class="chip chip-link" href="{{ pr.url }}" rel="noopener">{{ pr.name }} ↗</a>{% else %}<span class="chip">{{ pr.name }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+        <p>{{ e.description[lang] | default: e.description.en | escape }}</p>
+        {% if e.topics or e.projects %}<ul class="chips">{% for tid in e.topics %}{% assign tp = site.data.topics | where: "id", tid | first %}<li class="chip">{{ tp[lang] }}</li>{% endfor %}{% for pid in e.projects %}{% assign pr = site.data.projects | where: "id", pid | first %}<li>{% if pr.url %}<a class="chip chip-link" href="{{ pr.url }}" rel="noopener">{{ pr.name | escape }} ↗</a>{% else %}<span class="chip">{{ pr.name | escape }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
         {% if e.slack_channel %}<p class="meta">{{ t.discuss_on }} <a href="{{ site.slack_url }}">#{{ e.slack_channel }}</a></p>{% endif %}
         {% endunless %}
       </div>

@@ -96,7 +96,7 @@ Pages with `data: true` in their front matter get all directory data embedded as
 Test locally:
 
 ```bash
-python -m venv .venv && .venv/bin/pip install "ruamel.yaml==0.18.*"
+python -m venv .venv && .venv/bin/pip install "ruamel.yaml==0.18.*" ruamel.yaml.clib
 .venv/bin/python scripts/validate_data.py
 .venv/bin/python scripts/apply_submission.py --body-file issue.md --issue 1   # edits _data/ in place
 ```
@@ -108,7 +108,8 @@ python -m venv .venv && .venv/bin/pip install "ruamel.yaml==0.18.*"
 3. Settings → Actions → General → Workflow permissions: allow **"GitHub Actions to create and approve pull requests"**.
 4. Create the labels `submission` (used by the issue form and the bot) and `idea`.
 5. Protect `main` (require a review) so that bot PRs are always checked by a maintainer.
-6. Note: PRs opened by the bot with `GITHUB_TOKEN` don't trigger other workflows, so the bot validates the data itself. To also run `validate.yml` on them, use a GitHub App token in `submission.yml`.
+6. Note: PRs opened by the bot with `GITHUB_TOKEN` don't trigger other workflows, so the bot validates the data itself. To also run `validate.yml` on them, use a GitHub App token in `submission.yml`. Until then, **don't make "Validate" a required status check** on `main`: it never runs on bot PRs, so they could never be merged.
+7. GitHub pauses scheduled workflows (daily rebuild, weekly contract report) in a public repo after 60 days without commits. If the repo goes quiet, re-enable them from the Actions tab.
 
 ## Testing on a fork
 

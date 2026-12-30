@@ -20,15 +20,15 @@
     <div class="card-grid">
     {% for f in items %}
       <article class="card funding-card" id="{{ f.id }}" data-stages="{{ f.stages | join: ' ' }}">
-        <h3>{{ f.name }}</h3>
+        <h3>{{ f.name | escape }}</h3>
         <ul class="chips">
           {% for s in f.stages %}{% assign key = "stage_" | append: s %}<li class="chip chip-stage">{{ t[key] }}</li>{% endfor %}
         </ul>
-        <p>{{ f.description[page.lang] | default: f.description.en }}</p>
-        <p class="meta"><strong>{{ t.timing }}.</strong> {{ f.timing[page.lang] | default: f.timing.en }}</p>
+        <p>{{ f.description[page.lang] | default: f.description.en | escape }}</p>
+        <p class="meta"><strong>{{ t.timing }}.</strong> {{ f.timing[page.lang] | default: f.timing.en | escape }}</p>
         {% if f.holders %}
         <p class="meta"><strong>{{ t.ask_holders }}:</strong>
-          {% for h in f.holders %}{% assign person = site.data.people[h] %}{% if person %}{% include person-active.html person=person %}{% endif %}{% if person and person_active %}<a href="{{ dir.url | relative_url }}?q={{ person.last_name | uri_escape }}">{{ person.first_name }} {{ person.last_name }}</a>{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}
+          {% for h in f.holders %}{% assign person = site.data.people[h] %}{% if person %}{% include person-active.html person=person %}{% endif %}{% if person and person_active %}<a href="{{ dir.url | relative_url }}?q={{ person.last_name | uri_escape }}">{{ person.first_name | escape }} {{ person.last_name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endif %}{% endfor %}
         </p>
         {% endif %}
         {% if f.url %}<footer class="card-actions"><a href="{{ f.url }}" rel="noopener">{{ t.official_site }} ↗</a></footer>{% endif %}

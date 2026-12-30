@@ -6,12 +6,25 @@
 import sys
 from collections import Counter
 
-from fc_data import FIELDS, ID_RE, check_record, load, load_people, vocab
+from ruamel.yaml import YAML
+
+from fc_data import DATA, FIELDS, ID_RE, check_record, load, load_people, vocab
 
 
 def main():
-    V = vocab()
     errs = []
+    # Strict parse first: Jekyll is lenient, but other YAML tools (and GitHub's
+    # file viewer) reject e.g. an unquoted URL inside { … }
+    strict = YAML(typ="safe")   # the C parser (ruamel.yaml.clib) is the strict one
+    for f in sorted(DATA.glob("*.yml")) + sorted((DATA / "people").glob("*.yml")):
+        try:
+            strict.load(f.read_text(encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{f.relative_to(DATA)}: not valid YAML: {str(e).splitlines()[0]}")
+    if errs:
+        print("\n".join(f"✗ {e}" for e in errs))
+        return 1
+    V = vocab()
 
     def dupes(name, ids):
         for i, n in Counter(ids).items():

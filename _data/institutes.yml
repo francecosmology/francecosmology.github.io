@@ -30,8 +30,8 @@
   lon: 2.1483
   url: https://irfu.cea.fr/dap/
   teams:
-  - { name: LCEG, url: https://irfu.cea.fr/en/dap/cosmology-and-galaxy-evolution }
-  - { name: CosmoStat, url: https://www.cosmostat.org/ }
+  - { name: LCEG, url: "https://irfu.cea.fr/en/dap/cosmology-and-galaxy-evolution" }
+  - { name: CosmoStat, url: "https://www.cosmostat.org/" }
   topics: [weak-lensing, clusters, galaxy-evolution, statistics-ml, instrumentation, simulations]
   projects: [euclid, jwst]
   verified: false
@@ -80,8 +80,8 @@
   doctoral_schools: [ed576]
   city: Orsay
   region: Île-de-France
-  lat: 48.6990
-  lon: 2.1820
+  lat: 48.6983
+  lon: 2.1768
   url: https://www.ijclab.in2p3.fr
   topics: [supernovae, lss, gravitational-waves, instrumentation, theory]
   projects: [rubin, lvk]
@@ -114,8 +114,8 @@
   doctoral_schools: [ed576]
   city: Palaiseau
   region: Île-de-France
-  lat: 48.7130
-  lon: 2.2110
+  lat: 48.7121
+  lon: 2.2066
   url: https://llr.in2p3.fr
   topics: [astroparticle]
   projects: [ctao]
@@ -131,8 +131,8 @@
   doctoral_schools: [ed127]
   city: Paris
   region: Île-de-France
-  lat: 48.8370
-  lon: 2.3364
+  lat: 48.8350
+  lon: 2.3353
   url: https://www.iap.fr
   topics: [lss, weak-lensing, cmb, galaxy-evolution, early-universe, simulations, theory]
   projects: [euclid, planck, jwst]
@@ -199,8 +199,8 @@
   doctoral_schools: [ed352]
   city: Marseille
   region: Provence-Alpes-Côte d'Azur
-  lat: 43.2120
-  lon: 5.4370
+  lat: 43.2309
+  lon: 5.4415
   url: https://www.cppm.in2p3.fr
   topics: [lss, dark-energy, weak-lensing, instrumentation]
   projects: [euclid, desi, rubin]
@@ -267,8 +267,8 @@
   doctoral_schools: [ed52]
   city: Saint-Genis-Laval
   region: Auvergne-Rhône-Alpes
-  lat: 45.6970
-  lon: 4.7870
+  lat: 45.6939
+  lon: 4.7829
   url: https://cral.univ-lyon1.fr
   topics: [galaxy-evolution, simulations, reionisation]
   projects: []
@@ -284,8 +284,8 @@
   doctoral_schools: [ed52]
   city: Villeurbanne
   region: Auvergne-Rhône-Alpes
-  lat: 45.7790
-  lon: 4.8680
+  lat: 45.7837
+  lon: 4.8673
   url: https://www.ip2i.in2p3.fr
   topics: [lss, supernovae, dark-matter, gravitational-waves]
   projects: [euclid]
@@ -301,8 +301,8 @@
   doctoral_schools: [ed47]
   city: Grenoble
   region: Auvergne-Rhône-Alpes
-  lat: 45.1980
-  lon: 5.7080
+  lat: 45.2056
+  lon: 5.6990
   url: https://lpsc.in2p3.fr
   topics: [clusters, cmb, instrumentation, theory]
   projects: []
@@ -318,8 +318,8 @@
   doctoral_schools: []
   city: Annecy
   region: Auvergne-Rhône-Alpes
-  lat: 45.9180
-  lon: 6.1380
+  lat: 45.9211
+  lon: 6.1600
   url: https://lapp.in2p3.fr
   topics: [gravitational-waves, astroparticle, lss]
   projects: [lvk, rubin, ctao]
@@ -335,8 +335,8 @@
   doctoral_schools: []
   city: Annecy
   region: Auvergne-Rhône-Alpes
-  lat: 45.9190
-  lon: 6.1395
+  lat: 45.9213
+  lon: 6.1590
   url: https://lapth.cnrs.fr
   topics: [theory, dark-matter, astroparticle, early-universe]
   projects: []
@@ -352,8 +352,8 @@
   doctoral_schools: [ed173]
   city: Toulouse
   region: Occitanie
-  lat: 43.5620
-  lon: 1.4650
+  lat: 43.5626
+  lon: 1.4759
   url: https://www.irap.omp.eu
   topics: [clusters, galaxy-evolution, cmb, astroparticle, instrumentation]
   projects: [planck, newathena]

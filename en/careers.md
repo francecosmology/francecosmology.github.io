@@ -111,21 +111,20 @@ There is no single track. Most candidates apply to several routes in parallel, o
   <dt>CNES</dt><dd><em>Centre national d'études spatiales</em>, the French space agency; also funds postdocs and PhDs.</dd>
   <dt>CNRS</dt><dd><em>Centre national de la recherche scientifique</em>; astronomy is mainly in its institutes INSU, IN2P3 and INP.</dd>
   <dt>CNU</dt><dd><em>Conseil national des universités</em>; its sections (e.g. 34 astronomy, 29 particle physics) grant the <em>qualification</em> needed for MCF and PR positions.</dd>
-  <dt>CoNRS / Comité national</dt><dd><em>Comité national de la recherche scientifique</em>: CNRS evaluation and recruitment committees, organised in sections (section 17: Solar system and distant universe).</dd>
   <dt>Concours</dt><dd>National competitive recruitment, e.g. CNRS CR/DR or CNAP AA.</dd>
+  <dt>CoNRS / Comité national</dt><dd><em>Comité national de la recherche scientifique</em>: CNRS evaluation and recruitment committees, organised in sections (section 17: Solar system and distant universe).</dd>
   <dt>CPJ</dt><dd><em>Chaire de professeur junior</em>: tenure-track position leading to PR or DR (created by the LPR).</dd>
   <dt>CR</dt><dd><em>Chargé·e de recherche</em>: CNRS research scientist (rank B).</dd>
   <dt>CRCT</dt><dd><em>Congé pour recherches ou conversions thématiques</em>: research leave for university staff.</dd>
   <dt>CSI</dt><dd><em>Comité de suivi individuel</em>: committee that follows each PhD student's progress every year.</dd>
   <dt>Délégation</dt><dd>Temporary secondment of a university academic to the CNRS, freeing time for research.</dd>
   <dt>DR</dt><dd><em>Directeur·rice de recherche</em>: senior research scientist at the CNRS (rank A); CEA uses the same title for senior researchers.</dd>
-  <dt>ED</dt><dd><em>École doctorale</em>: doctoral school, where PhD students are enrolled; sets defence rules. See <a href="../resources/#doctoral-schools">the list</a>.</dd>
   <dt>EC</dt><dd><em>Enseignant·e-chercheur·e</em>: university academic (MCF or PR), with teaching and research.</dd>
+  <dt>ED</dt><dd><em>École doctorale</em>: doctoral school, where PhD students are enrolled; sets defence rules. See <a href="../resources/#doctoral-schools">the list</a>.</dd>
   <dt>EPIC / EPST / EPSCP</dt><dd>Public bodies: industrial and commercial (CEA, CNES, contract staff) / scientific and technological (CNRS, civil servants) / universities and other higher-education institutions.</dd>
-  <dt>IE / IR</dt><dd><em>Ingénieur·e d'études / de recherche</em>: engineer grades in the CNRS and universities (IR is the more senior).</dd>
   <dt>GdR</dt><dd><em>Groupement de recherche</em>: national CNRS network on a theme, with workshops and schools.</dd>
   <dt>HDR</dt><dd><em>Habilitation à diriger des recherches</em>: the qualification to supervise PhDs. See <a href="#hdr">above</a>.</dd>
-  <dt>IE / IR / IGR</dt><dd><em>Ingénieur·e d'études / de recherche</em>: engineer grades in CNRS and universities (IR is the senior grade, IGR at CEA-type organisations is not used here).</dd>
+  <dt>IE / IR</dt><dd><em>Ingénieur·e d'études / de recherche</em>: engineer grades in the CNRS and universities (IR is the more senior).</dd>
   <dt>IN2P3 / INSU / INP</dt><dd>CNRS institutes for nuclear and particle physics, for Earth and Universe sciences, and for physics.</dd>
   <dt>ITA / BIATSS</dt><dd>Technical and administrative staff of research organisations / of universities.</dd>
   <dt>JCJC / PRC</dt><dd>ANR calls for young researchers (<em>jeunes chercheuses et jeunes chercheurs</em>) and for collaborative projects.</dd>
@@ -138,7 +137,7 @@ There is no single track. Most candidates apply to several routes in parallel, o
   <dt>PR</dt><dd><em>Professeur·e des universités</em>: full professor (rank A).</dd>
   <dt>Qualification</dt><dd>Prerequisite from the CNU to apply for MCF or PR positions (some cases are exempt).</dd>
   <dt>Rang A / B</dt><dd>Grade levels used for juries and committees: professors and equivalents / associate professors and equivalents. See <a href="#rank-a">above</a>.</dd>
-  <dt>Rapporteur·e</dt><dd>Reviewer who writes a report on a PhD or HDR manuscript before the defence (must hold an HDR).</dd>
+  <dt>Rapporteur·e</dt><dd>Reviewer who writes a report on a PhD or HDR manuscript before the defence (usually must hold an HDR or equivalent; the doctoral school checks).</dd>
   <dt>SF2A</dt><dd><em>Société française d'astronomie et d'astrophysique</em>: the national astronomy society, with a yearly meeting.</dd>
   <dt>Titularisation / stage</dt><dd>Confirmation as a permanent civil servant after a probation period (usually one year).</dd>
   <dt>Tutelle</dt><dd>A lab's parent organisation (CNRS, a university, CEA…).</dd>

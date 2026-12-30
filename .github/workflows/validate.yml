@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -12,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install ruamel.yaml==0.18.*
+      - run: pip install "ruamel.yaml==0.18.*" ruamel.yaml.clib
       - run: python scripts/validate_data.py
       - uses: ruby/setup-ruby@v1
         with:

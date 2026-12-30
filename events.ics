@@ -8,16 +8,33 @@ PRODID:-//France Cosmology//Events//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:France Cosmology
 X-WR-TIMEZONE:Europe/Paris
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
 {% for e in site.data.events %}BEGIN:VEVENT
 UID:{{ e.id }}@francecosmology.github.io
-DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%S" }}
+DTSTAMP:@@DTSTAMP@@
 DTSTART;TZID=Europe/Paris:{{ e.start | date: "%Y%m%dT%H%M%S" }}
 DTEND;TZID=Europe/Paris:{{ e.end | default: e.start | date: "%Y%m%dT%H%M%S" }}
 {% if e.repeat %}{% assign byday = e.start | date: "%a" | slice: 0, 2 | upcase %}{% assign nth = e.start | date: "%-d" | minus: 1 | divided_by: 7 | plus: 1 %}RRULE:{% case e.repeat.every %}{% when "month" %}FREQ=MONTHLY;BYDAY={{ nth }}{{ byday }}{% when "2weeks" %}FREQ=WEEKLY;INTERVAL=2;BYDAY={{ byday }}{% else %}FREQ=WEEKLY;BYDAY={{ byday }}{% endcase %}{% if e.repeat.until %};UNTIL={{ e.repeat.until | date: "%Y%m%d" }}T235959Z{% endif %}
 {% for x in e.repeat.skip %}EXDATE;TZID=Europe/Paris:{{ x | date: "%Y%m%d" }}T{{ e.start | date: "%H%M%S" }}
-{% endfor %}{% endif %}SUMMARY:{{ e.title.en | replace: ",", "\," }}
-LOCATION:{{ e.location | replace: ",", "\," }}
-DESCRIPTION:{{ e.description.en | replace: ",", "\," | strip_newlines }}
+{% endfor %}{% endif %}SUMMARY:{{ e.title.en | replace: "\", "\\" | replace: ";", "\;" | replace: ",", "\," | strip_newlines }}
+LOCATION:{{ e.location | replace: "\", "\\" | replace: ";", "\;" | replace: ",", "\," | strip_newlines }}
+DESCRIPTION:{{ e.description.en | replace: "\", "\\" | replace: ";", "\;" | replace: ",", "\," | strip_newlines }}
 {% if e.url %}URL:{{ e.url }}
 {% endif %}END:VEVENT
 {% endfor %}END:VCALENDAR

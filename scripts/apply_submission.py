@@ -34,6 +34,7 @@ from pathlib import Path
 
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
+from ruamel.yaml.scalarstring import DoubleQuotedScalarString
 
 from fc_data import DATA, FIELDS, ID_RE, INDICO_RE, check_record, get_path, load, load_people, restyle, vocab, yaml
 
@@ -129,7 +130,10 @@ def set_path(d, key, value):
             # Lists of mappings (teams): one "- { name: …, url: … }" per line
             seq = CommentedSeq()
             for x in value:
-                m = CommentedMap(x)
+                # Quote values containing ":" (URLs): "{ url: https://… }" is ambiguous
+                # inside braces and strict YAML parsers reject it
+                m = CommentedMap((k, DoubleQuotedScalarString(v) if isinstance(v, str) and ":" in v else v)
+                                 for k, v in x.items())
                 m.fa.set_flow_style()
                 seq.append(m)
             seq.fa.set_block_style()
@@ -321,7 +325,8 @@ def main():
         output(ok="false")
         return 0
 
-    clean_title = re.sub(r"^\[submission\]\s*", "", title)[:100] or f"Submission #{number}"
+    # Single line only: a line break would let the title add extra workflow outputs
+    clean_title = re.sub(r"\s+", " ", re.sub(r"^\[submission\]\s*", "", title)).strip()[:100] or f"Submission #{number}"
     REPORT.write_text(
         f"Automated pull request for #{number}.\n\n" + "\n".join(summary) +
         ("\n\n" + "\n".join(warnings) if warnings else "") +

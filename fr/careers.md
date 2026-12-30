@@ -111,21 +111,20 @@ Il n'y a pas de voie unique. La plupart des candidat·es tentent plusieurs voies
   <dt>CNES</dt><dd>Centre national d'études spatiales, l'agence spatiale française ; finance aussi des postdocs et thèses.</dd>
   <dt>CNRS</dt><dd>Centre national de la recherche scientifique ; l'astronomie relève surtout de l'INSU, de l'IN2P3 et de l'INP.</dd>
   <dt>CNU</dt><dd>Conseil national des universités ; ses sections (par ex. 34 astronomie, 29 physique subatomique) délivrent la <em>qualification</em> pour les postes de MCF et PR.</dd>
-  <dt>CoNRS / Comité national</dt><dd>Comité national de la recherche scientifique : instances d'évaluation et de recrutement du CNRS, organisées en sections (section 17 : Système solaire et univers lointain).</dd>
   <dt>Concours</dt><dd>Recrutement national sur concours, par ex. CR/DR du CNRS ou AA du CNAP.</dd>
+  <dt>CoNRS / Comité national</dt><dd>Comité national de la recherche scientifique : instances d'évaluation et de recrutement du CNRS, organisées en sections (section 17 : Système solaire et univers lointain).</dd>
   <dt>CPJ</dt><dd>Chaire de professeur junior : poste « tenure track » menant à PR ou DR (créé par la LPR).</dd>
   <dt>CR</dt><dd>Chargé·e de recherche (CNRS, rang B).</dd>
   <dt>CRCT</dt><dd>Congé pour recherches ou conversions thématiques des enseignant·es-chercheur·es.</dd>
   <dt>CSI</dt><dd>Comité de suivi individuel : suit chaque année l'avancement de la thèse.</dd>
   <dt>Délégation</dt><dd>Accueil temporaire d'un·e enseignant·e-chercheur·e au CNRS, pour se consacrer à la recherche.</dd>
   <dt>DR</dt><dd>Directeur·rice de recherche : chercheur·e senior au CNRS (rang A) ; le CEA utilise aussi ce titre.</dd>
-  <dt>ED</dt><dd>École doctorale : où sont inscrit·es les doctorant·es ; fixe les règles de soutenance. Voir <a href="../ressources/#doctoral-schools">la liste</a>.</dd>
   <dt>EC</dt><dd>Enseignant·e-chercheur·e (MCF ou PR), avec enseignement et recherche.</dd>
+  <dt>ED</dt><dd>École doctorale : où sont inscrit·es les doctorant·es ; fixe les règles de soutenance. Voir <a href="../ressources/#doctoral-schools">la liste</a>.</dd>
   <dt>EPIC / EPST / EPSCP</dt><dd>Établissements publics : industriel et commercial (CEA, CNES, personnels sous contrat) / scientifique et technologique (CNRS, fonctionnaires) / scientifique, culturel et professionnel (universités…).</dd>
-  <dt>IE / IR</dt><dd>Ingénieur·e d'études / de recherche : corps d'ingénieur·es du CNRS et des universités (IR est le plus élevé).</dd>
   <dt>GdR</dt><dd>Groupement de recherche : réseau national du CNRS sur une thématique (ateliers, écoles).</dd>
   <dt>HDR</dt><dd>Habilitation à diriger des recherches. Voir <a href="#hdr">plus haut</a>.</dd>
-  <dt>IE / IR / IGR</dt><dd>Ingénieur·e d'études / de recherche : corps d'ingénieur·es du CNRS et des universités.</dd>
+  <dt>IE / IR</dt><dd>Ingénieur·e d'études / de recherche : corps d'ingénieur·es du CNRS et des universités (IR est le plus élevé).</dd>
   <dt>IN2P3 / INSU / INP</dt><dd>Instituts du CNRS de physique nucléaire et des particules, des sciences de l'Univers et de physique.</dd>
   <dt>ITA / BIATSS</dt><dd>Personnels techniques et administratifs des organismes de recherche / des universités.</dd>
   <dt>JCJC / PRC</dt><dd>Appels de l'ANR pour jeunes chercheuses et jeunes chercheurs, et pour projets collaboratifs.</dd>
@@ -138,7 +137,7 @@ Il n'y a pas de voie unique. La plupart des candidat·es tentent plusieurs voies
   <dt>PR</dt><dd>Professeur·e des universités (rang A).</dd>
   <dt>Qualification</dt><dd>Prérequis délivré par le CNU pour candidater aux postes de MCF ou PR (avec des exemptions).</dd>
   <dt>Rang A / B</dt><dd>Niveaux utilisés pour les jurys et comités : professeurs et assimilés / maîtres de conférences et assimilés. Voir <a href="#rang-a">plus haut</a>.</dd>
-  <dt>Rapporteur·e</dt><dd>Personne qui évalue le manuscrit de thèse ou d'HDR avant la soutenance (titulaire de l'HDR).</dd>
+  <dt>Rapporteur·e</dt><dd>Personne qui évalue le manuscrit de thèse ou d'HDR avant la soutenance (en général titulaire de l'HDR ou équivalent ; l'école doctorale vérifie).</dd>
   <dt>SF2A</dt><dd>Société française d'astronomie et d'astrophysique, avec ses Journées annuelles.</dd>
   <dt>Titularisation / stage</dt><dd>Confirmation dans le corps après une période de stage (en général un an).</dd>
   <dt>Tutelle</dt><dd>Organisme de rattachement d'un labo (CNRS, université, CEA…).</dd>

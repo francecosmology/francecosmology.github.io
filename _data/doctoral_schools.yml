@@ -42,7 +42,7 @@
   name: Physique et Astrophysique de Lyon (PHAST)
   universities: [lyon1, ens-lyon]
   region: Auvergne-Rhône-Alpes
-  url: https://phd-physics.universite-lyon.fr/ed-52-phast/site-anglais/
+  url: https://phd-physics.universite-lyon.fr/ecoles-doctorales/ed-52-phast/site-anglais/
 - id: ed47
   number: 47
   name: Physique de Grenoble
@@ -66,4 +66,4 @@
   name: Physique et Chimie-Physique
   universities: [unistra]
   region: Grand Est
-  url: https://edpcp.u-strasbg.fr
+  url: https://edpcp.ipcms.fr

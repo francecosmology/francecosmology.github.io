@@ -18,7 +18,7 @@
     <span>{{ t.projects }}</span>
     <select name="project">
       <option value="">{{ t.all }}</option>
-      {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name }}</option>{% endfor %}
+      {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name | escape }}</option>{% endfor %}
     </select>
   </label>
   <label class="field">

@@ -29,7 +29,7 @@
     <select data-filter="project">
       <option value="">{{ t.all }}</option>
       {% assign sorted_proj = site.data.projects | sort: "name" %}
-      {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name }}</option>{% endfor %}
+      {% for pr in sorted_proj %}<option value="{{ pr.id }}">{{ pr.name | escape }}</option>{% endfor %}
     </select>
   </label>
   <p class="filter-count" aria-live="polite"></p>
@@ -44,25 +44,25 @@
            data-region="{{ inst.region }}"
            data-topic="{{ inst.topics | join: ' ' }}"
            data-project="{{ inst.projects | join: ' ' }}"
-           data-lat="{{ inst.lat }}" data-lon="{{ inst.lon }}" data-short="{{ inst.short }}"
+           data-lat="{{ inst.lat }}" data-lon="{{ inst.lon }}" data-short="{{ inst.short | escape }}"
            data-text="{{ txt | strip | downcase | escape }}">
     <header>
-      <p class="card-kicker">{{ inst.city }} · {{ inst.region }}</p>
-      <h3><abbr title="{{ inst.name }}">{{ inst.short }}</abbr></h3>
-      <p class="card-sub">{{ inst.name }}</p>
+      <p class="card-kicker">{{ inst.city | escape }} · {{ inst.region }}</p>
+      <h3><abbr title="{{ inst.name | escape }}">{{ inst.short | escape }}</abbr></h3>
+      <p class="card-sub">{{ inst.name | escape }}</p>
     </header>
-    <p>{{ inst.description[page.lang] | default: inst.description.en }}</p>
+    <p>{{ inst.description[page.lang] | default: inst.description.en | escape }}</p>
     <p class="meta parents">
-      {% for oid in inst.parents %}{% assign o = site.data.organisations | where: "id", oid | first %}{% if o.url %}<a href="{{ o.url }}" rel="noopener">{{ o.name }}</a>{% else %}{{ o.name | default: oid }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}
+      {% for oid in inst.parents %}{% assign o = site.data.organisations | where: "id", oid | first %}{% if o.url %}<a href="{{ o.url }}" rel="noopener">{{ o.name | escape }}</a>{% else %}{{ o.name | default: oid | escape }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}
     </p>
     {% if inst.teams.size > 0 %}
     <p class="meta teams"><span class="muted">{{ t.teams }}:</span>
-      {% for tm in inst.teams %}{% if tm.url %}<a href="{{ tm.url }}" rel="noopener">{{ tm.name }}</a>{% else %}{{ tm.name }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}
+      {% for tm in inst.teams %}{% if tm.url %}<a href="{{ tm.url }}" rel="noopener">{{ tm.name | escape }}</a>{% else %}{{ tm.name | escape }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}
     </p>
     {% endif %}
     {% if inst.doctoral_schools.size > 0 %}
     <p class="meta"><span class="muted">{{ t.doctoral_schools }}:</span>
-      {% for eid in inst.doctoral_schools %}{% assign ed = site.data.doctoral_schools | where: "id", eid | first %}<a href="{{ ed.url }}" rel="noopener" title="{{ ed.name }}">ED {{ ed.number }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+      {% for eid in inst.doctoral_schools %}{% assign ed = site.data.doctoral_schools | where: "id", eid | first %}<a href="{{ ed.url }}" rel="noopener" title="{{ ed.name | escape }}">ED {{ ed.number }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
     </p>
     {% endif %}
     <ul class="chips">
@@ -70,7 +70,7 @@
     </ul>
     {% if inst.projects.size > 0 %}
     <ul class="chips chips-project">
-      {% for pid in inst.projects %}{% assign pr = site.data.projects | where: "id", pid | first %}<li>{% if pr.url %}<a class="chip chip-link" href="{{ pr.url }}" rel="noopener">{{ pr.name }} ↗</a>{% else %}<span class="chip">{{ pr.name }}</span>{% endif %}</li>{% endfor %}
+      {% for pid in inst.projects %}{% assign pr = site.data.projects | where: "id", pid | first %}<li>{% if pr.url %}<a class="chip chip-link" href="{{ pr.url }}" rel="noopener">{{ pr.name | escape }} ↗</a>{% else %}<span class="chip">{{ pr.name | escape }}</span>{% endif %}</li>{% endfor %}
     </ul>
     {% endif %}
     <footer class="card-actions">

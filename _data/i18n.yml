@@ -1,7 +1,6 @@
 # Interface strings. Page text lives in en/ and fr/; this file holds labels
 # reused by layouts, includes and JavaScript.
 en:
-  lang_name: English
   switch_to: Version française
   skip: Skip to content
   tagline: Connecting the cosmology community in France
@@ -61,7 +60,6 @@ en:
   sample: Sample
   # Jury builder
   jury_empty: No one selected yet. Add people from the directory.
-  jury_candidate_inst: Candidate's laboratory
   jury_choose: Choose…
   jury_role: Role
   role_member: Member
@@ -110,7 +108,6 @@ en:
   doctoral_school: Doctoral school
   university: University
   teams: Teams
-  team_site: Team website
   attached_to: Attached to
   personal_site: Personal website
   institute_profile: Lab profile
@@ -142,7 +139,6 @@ en:
   filters: Filters
 
 fr:
-  lang_name: Français
   switch_to: English version
   skip: Aller au contenu
   tagline: Relier la communauté de cosmologie en France
@@ -199,7 +195,6 @@ fr:
   go_to_jury: Vérifier la composition
   sample: Exemple
   jury_empty: Personne n'est encore sélectionné. Ajoutez des personnes depuis l'annuaire.
-  jury_candidate_inst: Laboratoire du ou de la doctorant·e
   jury_choose: Choisir…
   jury_role: Rôle
   role_member: Membre
@@ -245,7 +240,6 @@ fr:
   doctoral_school: École doctorale
   university: Université
   teams: Équipes
-  team_site: Site de l'équipe
   attached_to: Rattachement
   personal_site: Site personnel
   institute_profile: Page labo
