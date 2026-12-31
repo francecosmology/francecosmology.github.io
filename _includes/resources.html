@@ -24,7 +24,7 @@
   {% for item in sec.items %}
     {% assign href = item.url %}
     {% if item.page %}{% assign target = site.pages | where: "ref", item.page | where: "lang", lang | first %}{% assign href = target.url | relative_url %}{% endif %}
-    {% if item.slack %}{% assign href = site.slack_url %}{% endif %}
+    {% if item.slack %}{% assign jp = site.pages | where: "ref", "join" | where: "lang", lang | first %}{% capture href %}{{ jp.url | relative_url }}#slack{% endcapture %}{% endif %}
     <li>
       <h3>{% if href %}<a href="{{ href }}">{{ item.title[lang] }}</a>{% else %}{{ item.title[lang] }}{% endif %}</h3>
       <p>{{ item.description[lang] | default: item.description.en }}</p>

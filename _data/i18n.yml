@@ -6,7 +6,7 @@ en:
   tagline: Connecting the cosmology community in France
   community_badge: A community-run network
   suggest_idea: Suggest an idea for the site
-  join_slack: Join us on Slack
+  join_slack: Request to join on Slack
   edit_page: Suggest a change on GitHub
   series: Regular series
   series_lead: Journal clubs and seminars that meet regularly. Only the next session is shown in the list below.
@@ -144,7 +144,7 @@ fr:
   tagline: Relier la communauté de cosmologie en France
   community_badge: Un réseau animé par la communauté
   suggest_idea: Proposer une idée pour le site
-  join_slack: Rejoignez-nous sur Slack
+  join_slack: Demander à rejoindre le Slack
   edit_page: Proposer une modification sur GitHub
   series: Séries régulières
   series_lead: Clubs de lecture et séminaires qui ont lieu régulièrement. Seule la prochaine séance apparaît dans la liste ci-dessous.

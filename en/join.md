@@ -6,7 +6,10 @@ lead: Add yourself to the directory, suggest a lab, an event or new content, or 
 ---
 ## Join the Slack {#slack}
 
-The Slack workspace is the heart of the network: [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}). Introduce yourself (lab, research interests) in the welcome channel.
+The Slack workspace is the heart of the network.
+
+- **Not a member yet?** [Request to join]({{ site.slack_join_url }}) with a short form. Volunteer admins review each request, usually within a few days; naming someone you know in the network speeds things up. If approved, Slack sends you an invitation by email. See the [privacy notice](../privacy/#slack-requests) for how the form's data is handled.
+- **Already a member?** Open the workspace: [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}), and introduce yourself (lab, research interests) in the welcome channel.
 
 ## Add yourself to the directory {#directory}
 

@@ -13,7 +13,7 @@ layout: default
     {% assign about = site.pages | where: "ref", "about" | where: "lang", lang | first %}
     <p><a class="community-badge" href="{{ about.url | relative_url }}">{{ t.community_badge }}</a></p>
     <div class="hero-actions">
-      <a class="btn btn-icon btn-slack btn-large" href="{{ site.slack_url }}">{% include icon-slack.svg %}<span>{{ t.join_slack }}</span></a>
+      <a class="btn btn-icon btn-slack btn-large" href="{{ site.slack_join_url }}">{% include icon-slack.svg %}<span>{{ t.join_slack }}</span></a>
       <a class="btn btn-icon btn-github btn-large" href="{{ site.github_org }}">{% include icon-github.svg %}<span>GitHub</span></a>
       {% include calendar-menu.html size="large" %}
       {% assign dir = site.pages | where: "ref", "directory" | where: "lang", lang | first %}

@@ -6,7 +6,8 @@ url: "https://francecosmology.github.io"
 baseurl: ""
 
 # Community links (placeholders until the network goes public)
-slack_url: "https://francecosmology.slack.com"
+slack_url: "https://francecosmology.slack.com"          # the workspace, for people who are already members
+slack_join_url: "https://forms.gle/HgLspoKCJ8Ff8E7H8"   # request-to-join form (reviewed by admins)
 github_org: "https://github.com/francecosmology"
 github_repo: "https://github.com/francecosmology/francecosmology.github.io"
 

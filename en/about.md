@@ -19,7 +19,7 @@ It complements the structures that already exist, such as the national programme
 
 ## How it works
 
-- **Slack** is where discussions happen: [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}).
+- **Slack** is where discussions happen: [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}). New members [request to join]({{ site.slack_join_url }}), and volunteer admins review each request.
 - **This website** is built from simple data files in a [public GitHub repository]({{ site.github_repo }}). Anyone can suggest a change, and maintainers review it.
 - **Maintainers** are volunteers who look after the information for a lab, a region or a section of the site.
 

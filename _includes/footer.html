@@ -10,7 +10,7 @@
       <p class="footer-brand">{% include logo.svg %} <span class="wordmark"><span class="wm-small">France</span><span class="wm-big">Cosmology</span></span></p>
       <p class="muted">{{ t.footer_text }}</p>
       <p class="footer-social">
-        <a class="btn btn-small btn-icon btn-slack" href="{{ site.slack_url }}">{% include icon-slack.svg %}<span>Slack</span></a>
+        {% assign join_page = site.pages | where: "ref", "join" | where: "lang", page.lang | first %}<a class="btn btn-small btn-icon btn-slack" href="{{ join_page.url | relative_url }}#slack">{% include icon-slack.svg %}<span>Slack</span></a>
         <a class="btn btn-small btn-icon btn-github" href="{{ site.github_org }}">{% include icon-github.svg %}<span>GitHub</span></a>
       </p>
     </div>

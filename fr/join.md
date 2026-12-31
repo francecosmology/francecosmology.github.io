@@ -6,7 +6,10 @@ lead: Ajoutez-vous à l'annuaire, proposez un laboratoire, un événement ou un 
 ---
 ## Rejoindre le Slack {#slack}
 
-L'espace Slack est le cœur du réseau : [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}). Présentez-vous (laboratoire, thèmes de recherche) dans le canal d'accueil.
+L'espace Slack est le cœur du réseau.
+
+- **Pas encore membre ?** [Demandez à le rejoindre]({{ site.slack_join_url }}) avec un court formulaire. Des admins bénévoles examinent chaque demande, en général sous quelques jours ; indiquer une personne que vous connaissez dans le réseau accélère la validation. En cas d'accord, Slack vous envoie une invitation par e-mail. Voir la [politique de confidentialité](../confidentialite/#demandes-slack) pour le traitement des données du formulaire.
+- **Déjà membre ?** Ouvrez l'espace : [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}), et présentez-vous (laboratoire, thèmes de recherche) dans le canal d'accueil.
 
 ## S'ajouter à l'annuaire {#annuaire}
 

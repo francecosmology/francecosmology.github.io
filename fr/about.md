@@ -19,7 +19,7 @@ Il complète les structures existantes, comme les programmes nationaux (PNCG, PN
 
 ## Fonctionnement
 
-- **Slack** est le lieu des discussions : [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}).
+- **Slack** est le lieu des discussions : [{{ site.slack_url | remove: "https://" }}]({{ site.slack_url }}). Pour le rejoindre, il suffit d'en [faire la demande]({{ site.slack_join_url }}) : des admins bénévoles examinent chaque demande.
 - **Ce site** est construit à partir de simples fichiers de données dans un [dépôt GitHub public]({{ site.github_repo }}). Chacun·e peut proposer une modification, que les mainteneur·es relisent.
 - Les **mainteneur·es** sont des bénévoles qui tiennent à jour les informations d'un laboratoire, d'une région ou d'une section du site.
 
