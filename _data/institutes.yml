@@ -22,7 +22,7 @@
 - id: cea-dap
   name: Département d'Astrophysique (IRFU) / UMR AIM
   short: CEA DAp / AIM
-  parents: [cea, irfu, cnrs, u-paris-cite]
+  parents: [cnrs, cea, irfu, u-paris-saclay, u-paris-cite]
   doctoral_schools: [ed127]
   city: Gif-sur-Yvette
   region: Île-de-France
@@ -32,7 +32,7 @@
   teams:
   - { name: LCEG, url: "https://irfu.cea.fr/en/dap/cosmology-and-galaxy-evolution" }
   - { name: CosmoStat, url: "https://www.cosmostat.org/" }
-  topics: [weak-lensing, clusters, galaxy-evolution, statistics-ml, instrumentation, simulations]
+  topics: [weak-lensing, clusters, galaxy-evolution, simulations, statistics-ml, instrumentation]
   projects: [euclid, jwst]
   verified: false
   description:
